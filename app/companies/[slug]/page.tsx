@@ -65,8 +65,7 @@ export function generateStaticParams() {
   return Object.keys(profiles).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export function getCompanyMetadata(slug: string): Metadata {
   const profile = profiles[slug];
   if (!profile) return {};
   const title = `${profile.name}商业档案｜Logistics Dossier`;
@@ -78,8 +77,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  return getCompanyMetadata(slug);
+}
+
+export function CompanyProfile({ slug }: { slug: string }) {
   const profile = profiles[slug];
   if (!profile) notFound();
 
@@ -131,4 +134,9 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       <footer className="profile-footer"><a href="/">查看其他公司</a><a href="/#comparison">进入横向比较 →</a></footer>
     </main>
   );
+}
+
+export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <CompanyProfile slug={slug} />;
 }
