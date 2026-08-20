@@ -44,6 +44,10 @@ for (const [slug, name, marker] of [
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, new RegExp(name));
+    assert.match(html, /公司身份/);
+    assert.match(html, /2021—2025 发生了什么/);
+    assert.match(html, /业务组合/);
+    assert.match(html, /看趋势，不只看一年/);
     assert.match(html, /核心商业问题/);
     assert.match(html, new RegExp(marker));
     assert.match(html, /返回公司索引/);
