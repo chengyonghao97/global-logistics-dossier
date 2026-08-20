@@ -27,7 +27,10 @@ test("server-renders the verified logistics archive homepage", async () => {
   assert.match(html, /顺丰控股/);
   assert.match(html, /中通快递/);
   assert.match(html, /DHL Group/);
-  assert.equal((html.match(/阅读完整档案/g) ?? []).length >= 3, true);
+  assert.equal((html.match(/打开出生与履历档案/g) ?? []).length >= 3, true);
+  assert.match(html, /成立／源流/);
+  assert.match(html, /创始人/);
+  assert.match(html, /上市地点与代码/);
   assert.match(html, /href="\/companies\/sf-holding"/);
   assert.match(html, /每个判断，都能回到证据/);
   assert.match(html, /https?:\/\/[^"<]+\/og\.png/);
@@ -44,8 +47,10 @@ for (const [slug, name, marker] of [
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, new RegExp(name));
-    assert.match(html, /公司身份/);
-    assert.match(html, /2021—2025 发生了什么/);
+    assert.match(html, /出生证明/);
+    assert.match(html, /谁拥有，谁控制/);
+    assert.match(html, /不是年表，是转折点/);
+    assert.match(html, /谁在做关键决策/);
     assert.match(html, /业务组合/);
     assert.match(html, /看趋势，不只看一年/);
     assert.match(html, /核心商业问题/);

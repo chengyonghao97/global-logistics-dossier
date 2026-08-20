@@ -1,24 +1,27 @@
 const companies = [
   {
     id: "sf-holding", index: "01", code: "LOG-CN-EXP-001", name: "顺丰控股", englishName: "SF Holding",
-    market: "中国 · 综合物流", model: "端到端直营", accent: "sf",
-    thesis: "综合物流的业务边界已经形成，但利润核心仍由国内速运及大件网络驱动。",
+    market: "中国 · 深圳", model: "综合物流 / 快递 / 航空货运", accent: "sf", founded: "1993", founder: "王卫", listing: "002352.SZ / 6936.HK",
+    tags: ["直营", "航空", "供应链", "国际化"], updated: "2026-08-21",
+    thesis: "中国直营快递网络代表，时效能力突出，但重资产与价格竞争持续影响利润弹性。",
     question: "高质量放量能否抵消票均收入下降与重网络成本？",
     metrics: [["2025 收入", "3,082.3 亿元"], ["ROIC 代理值", "9.64%"], ["管理／自有全货机", "111／90 架"]],
     watch: "票均收入、人工成本率、国际业务利润、网络利用率", evidence: "4 份正式报告 · 308 条发布依赖",
   },
   {
     id: "zto-express", index: "02", code: "LOG-CN-EXP-002", name: "中通快递", englishName: "ZTO Express",
-    market: "中国 · 电商快递", model: "合作伙伴网络", accent: "zto",
-    thesis: "公司层面的规模、核心网络降本与现金创造成立，但不能外推合作伙伴端完整回报。",
+    market: "中国 · 上海", model: "电商快递 / 合作伙伴网络", accent: "zto", founded: "2002", founder: "赖梅松", listing: "NYSE ZTO / 2057.HK",
+    tags: ["加盟网络", "电商件", "中转干线", "VIE"], updated: "2026-08-21",
+    thesis: "中国电商快递规模平台，核心网络效率领先，但伙伴端经济与大客户直服成本仍是关键变量。",
     question: "规模和成本优势能否继续转化为利润与现金？",
     metrics: [["2025 包裹量", "385.17 亿件"], ["全国份额代理", "19.36%"], ["自由现金流代理", "58.68 亿元"]],
     watch: "相对行业增速、企业客户毛利、单票其他成本、伙伴健康", evidence: "1 份正式报告 · 163 条发布依赖",
   },
   {
     id: "dhl-group", index: "03", code: "LOG-DE-GLB-001", name: "DHL Group", englishName: "DHL Group",
-    market: "德国 · 全球综合物流", model: "五个经营分部", accent: "dhl",
-    thesis: "五分部组合在 2025 年出现单年对冲，Express 仍是利润中枢与风险集中点。",
+    market: "德国 · 波恩", model: "全球综合物流 / 五分部", accent: "dhl", founded: "1969 / 1995", founder: "Dalsey · Hillblom · Lynn（品牌）", listing: "Frankfurt / Xetra · DHL",
+    tags: ["全球网络", "快递", "货代", "合同物流"], updated: "2026-08-21",
+    thesis: "由德国邮政母体与DHL品牌合流形成的全球物流集团，组合广度是壁垒，也带来复杂周期暴露。",
     question: "全球网络能否在贸易流变化下持续创造超额回报？",
     metrics: [["2025 收入", "828.55 亿欧元"], ["公司 ROIC", "13.9%"], ["分部净对冲", "84 百万欧元"]],
     watch: "Express 货量、货代周期、净债务、贸易与碳成本", evidence: "1 份正式报告 · 100 条发布依赖",
@@ -41,9 +44,9 @@ export default function Home() {
         <div className="hero-kicker">GLOBAL LOGISTICS COMPANY ARCHIVE · 2025</div>
         <h1>全球物流公司<br />档案索引</h1>
         <div className="hero-bottom">
-          <p>从商业模式、网络组织、资本回报到风险承载，建立一套<strong>可读、可比、可回查</strong>的物流公司研究档案。</p>
+          <p>从公司出生、控制权和管理层，到商业模式、资本回报与风险承载，建立一套<strong>可读、可比、可回查</strong>的物流公司研究档案。</p>
           <div className="hero-stats" aria-label="当前档案状态">
-            <span><b>03</b>家公司</span><span><b>04</b>发布模块</span><span><b>100%</b>独立复核</span>
+            <span><b>03</b>家公司</span><span><b>10</b>档案模块</span><span><b>100%</b>经营研究复核</span>
           </div>
         </div>
       </section>
@@ -51,7 +54,7 @@ export default function Home() {
       <section className="archive" id="archive" aria-labelledby="archive-title">
         <div className="section-heading">
           <div><span className="eyebrow">ARCHIVE / 01</span><h2 id="archive-title">选择一家公司</h2></div>
-          <p>三种网络组织，三套不同的收入、成本与资本边界。</p>
+          <p>先看它从哪里来、谁在控制，再看收入、成本与资本边界。</p>
         </div>
         <div className="company-grid">
           {companies.map((company) => (
@@ -61,22 +64,19 @@ export default function Home() {
                 <div className="monogram" aria-hidden="true">{company.accent === "sf" ? "SF" : company.accent === "zto" ? "Z" : "DHL"}</div>
                 <div><p>{company.market}</p><h3>{company.name}</h3><span>{company.englishName}</span></div>
               </div>
-              <div className="model-label">网络模式 / {company.model}</div>
+              <div className="model-label">{company.model}</div>
               <p className="thesis">{company.thesis}</p>
-              <dl className="metrics">
-                {company.metrics.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              <dl className="archive-meta">
+                <div><dt>成立／源流</dt><dd>{company.founded}</dd></div>
+                <div><dt>总部／国家</dt><dd>{company.market}</dd></div>
+                <div><dt>创始人</dt><dd>{company.founder}</dd></div>
+                <div><dt>上市地点与代码</dt><dd>{company.listing}</dd></div>
               </dl>
-              <details>
-                <summary>打开档案要点 <span aria-hidden="true">↗</span></summary>
-                <div className="detail-body">
-                  <div><span>核心问题</span><p>{company.question}</p></div>
-                  <div><span>持续跟踪</span><p>{company.watch}</p></div>
-                </div>
-              </details>
+              <div className="card-tags" aria-label="核心标签">{company.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
               <a className="read-button" href={`/companies/${company.id}`}>
-                阅读完整档案 <span aria-hidden="true">→</span>
+                打开出生与履历档案 <span aria-hidden="true">→</span>
               </a>
-              <footer><span className="pulse" />{company.evidence}</footer>
+              <footer><span className="pulse" />最新更新 {company.updated} · 中文档案</footer>
             </article>
           ))}
         </div>
@@ -106,7 +106,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div><span className="brand-mark inverse">LD</span><p>物流档案 / LOGISTICS DOSSIER</p></div>
-        <p>研究截止日 2026.08.20<br />首批样板 · 独立复核通过</p>
+        <p>身份履历更新至 2026.08.21<br />经营研究 · 独立复核通过</p>
       </footer>
     </main>
   );

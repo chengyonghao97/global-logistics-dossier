@@ -10,7 +10,12 @@ type Profile = {
   accent: string;
   thesis: string;
   identity: Array<[string, string, string]>;
+  ownership: Array<{ holder: string; stake: string; control: string }>;
+  listings: Array<{ market: string; code: string; date: string; note: string }>;
   timeline: Array<{ year: string; title: string; detail: string; evidence: string }>;
+  capitalMoves: Array<{ year: string; title: string; detail: string }>;
+  strategyStages: Array<{ period: string; title: string; detail: string }>;
+  management: Array<{ name: string; role: string; note: string }>;
   businesses: Array<{ name: string; role: string; signal: string }>;
   fiveYear: Array<[string, string, string, string, string, string]>;
   metrics: Array<[string, string, string]>;
@@ -18,6 +23,7 @@ type Profile = {
   watchlist: string[];
   boundary: string;
   closure: string;
+  sources: Array<{ label: string; href: string }>;
 };
 
 const profiles: Record<string, Profile> = {
@@ -25,19 +31,51 @@ const profiles: Record<string, Profile> = {
     name: "顺丰控股", englishName: "SF Holding", code: "LOG-CN-EXP-001", market: "中国 · 综合物流", model: "端到端直营", accent: "sf",
     thesis: "顺丰已经具备综合物流公司的业务边界，但利润核心仍是以直营组织、时效网络和航空能力支撑的高端速运。当前最重要的矛盾，是业务量快速增长与票均收入下降并存，而供应链及国际业务尚未形成与收入规模相称的利润。",
     identity: [
-      ["公司定位", "综合物流集团", "以国内速运为利润核心，业务延伸至同城、供应链与国际物流"],
-      ["组织方式", "端到端直营", "集团直接组织服务链；与加盟制总部的收入和成本边界不同"],
-      ["利润中枢", "速运及大件", "2025年管理口径净利润106.0亿元，约占四项管理口径合计的90.5%"],
-      ["网络底座", "陆空仓一体", "111架运营管理全货机、340个国内中转场、逾1,400万平方米全球仓储资源"],
-      ["当前阶段", "从扩张转向提效", "资本开支强度下降，集团ROIC代理值连续修复"],
-      ["档案口径", "2021—2025", "人民币合并报表；管理分部与法定合并口径分开阅读"],
+      ["业务出生", "1993 · 广东顺德", "王卫创办顺丰；业务起源与现上市法律主体不是同一条历史线"],
+      ["总部", "中国 · 深圳", "办公地址位于深圳南山区；注册地位于深圳宝安区"],
+      ["创始人", "王卫", "创始人、实际控制人、董事长、执行董事、总经理兼首席执行官"],
+      ["法律主体", "顺丰控股股份有限公司", "前身为鼎泰新材，2016年完成重大资产重组，2017年更为现名"],
+      ["控制方式", "明德控股 + 王卫", "明德控股合计持股48.85%；王卫持有明德控股99.90%并实际控制公司"],
+      ["组织边界", "端到端直营", "国内速运为利润核心，业务延伸至同城、供应链与国际物流"],
+    ],
+    ownership: [
+      { holder: "深圳明德控股发展有限公司", stake: "48.85%", control: "控股股东；含直接46.87%及全资子公司玮顺1.98%" },
+      { holder: "王卫", stake: "99.90% × 明德控股", control: "创始人及实际控制人，通过明德控股控制顺丰" },
+      { holder: "“共同成长”员工持股计划", stake: "3.97%", control: "2025年由明德控股无偿赠与2亿股，用于中长期员工激励" },
+    ],
+    listings: [
+      { market: "深圳证券交易所", code: "002352.SZ", date: "2017-02", note: "通过鼎泰新材重大资产重组进入上市主体，并非传统首次公开发行" },
+      { market: "香港联合交易所", code: "6936.HK", date: "2024-11-27", note: "H股主板上市，成为快递物流行业首家A+H上市企业" },
     ],
     timeline: [
-      { year: "2021", title: "并购扩大业务边界", detail: "以145.51亿元取得嘉里物流约51.5%控制权，并自9月28日起并表；供应链及国际化成为集团第二条主线。", evidence: "F0282—F0284" },
-      { year: "2022", title: "嘉里物流首个完整并表年", detail: "供应链及国际收入达到878.7亿元、管理口径净利润19.46亿元；集团收入升至2,674.9亿元。", evidence: "F0074 · F0165 · F0009" },
-      { year: "2023", title: "货代周期退潮", detail: "供应链及国际收入降至599.8亿元并转亏5.35亿元，说明业务规模并不自动转化为稳定利润。", evidence: "F0075 · F0169" },
-      { year: "2024", title: "海外能力进入项目落地期", detail: "公司披露海外供应链项目中标超过100个、落地超过50个；供应链及国际比较口径仍亏损。", evidence: "F0175 · F0290—F0291" },
-      { year: "2025", title: "集团效率修复、国际业务扭亏", detail: "收入3,082.3亿元、归母净利润111.2亿元；供应链及国际恢复微利，集团ROIC代理值升至9.64%。", evidence: "F0033—F0034 · F0179 · CALC0094" },
+      { year: "1993", title: "顺德起步", detail: "顺丰由王卫在广东顺德创办，早期以小规模团队开展快递服务，并在香港设立营业网点。", evidence: "顺丰官网公司介绍与30周年回顾" },
+      { year: "2002", title: "总部落在深圳", detail: "总部在深圳设立，业务从区域快递向全国直营网络扩展。", evidence: "顺丰官网发展历程" },
+      { year: "2009", title: "自建航空能力", detail: "顺丰航空首架B757全货机入列并开通首条国内货运航线，时效能力开始由专属航空网络支撑。", evidence: "顺丰航空官方历程" },
+      { year: "2016—2017", title: "重大重组进入A股", detail: "鼎泰新材置出原资产并购入泰森控股100%股权；2017年更名顺丰控股，王卫成为实际控制人。", evidence: "2025年报第7页 · 2016年报" },
+      { year: "2021", title: "嘉里物流并表", detail: "以145.51亿元取得嘉里物流约51.5%控制权，业务边界从国内综合物流明显延伸至全球货代与供应链。", evidence: "F0282—F0284" },
+      { year: "2022", title: "鄂州花湖机场投运", detail: "专业货运枢纽进入运营阶段，航空网络从机队能力进一步延伸至枢纽组织能力。", evidence: "顺丰30周年官方回顾" },
+      { year: "2024", title: "完成香港上市", detail: "H股在香港联交所上市，建立国际资本平台并为跨境物流扩张募集资金。", evidence: "2025年报第133页" },
+      { year: "2025", title: "资本循环与效率阶段", detail: "完成H股配售、可转债发行及物流REIT上市；集团ROIC代理值升至9.64%，供应链及国际恢复微利。", evidence: "2025年报第134—136页 · CALC0094" },
+    ],
+    capitalMoves: [
+      { year: "2016", title: "重大资产置换与发行股份", detail: "泰森控股100%股权注入鼎泰新材，顺丰核心业务进入A股法律主体。" },
+      { year: "2021", title: "收购嘉里物流控制权", detail: "支付145.51亿元取得约51.5%权益，改变集团国际货代与供应链业务边界。" },
+      { year: "2024", title: "香港H股全球发售", detail: "净募资约56.62亿港元，主要用于国际跨境能力、国内网络与数字化。" },
+      { year: "2025", title: "配售、可转债与REIT", detail: "H股配售净募资29.34亿港元、可转债净募资29.09亿港元；物流REIT募集32.90亿元。" },
+    ],
+    strategyStages: [
+      { period: "1993—2008", title: "区域快递 → 全国直营", detail: "用直营网点和统一服务标准建立高时效商务件网络。" },
+      { period: "2009—2016", title: "地网 → 陆空一体", detail: "自建货运航空能力，把确定性时效变成可复制的网络产品。" },
+      { period: "2017—2020", title: "快递 → 综合物流", detail: "上市后以“1到N”方式扩展快运、冷运、同城和供应链。" },
+      { period: "2021—2023", title: "国内综合物流 → 全球供应链", detail: "嘉里物流并表与鄂州枢纽投运扩大国际及重资产边界。" },
+      { period: "2024—至今", title: "规模扩张 → 国际化与资本效率", detail: "A+H平台、REIT与数字化提效并行，重点从业务拼图转向利润与资本回报。" },
+    ],
+    management: [
+      { name: "王卫", role: "董事长／总经理／CEO", note: "创始人及实际控制人；同时担任KLN董事会主席" },
+      { name: "何捷", role: "执行董事／副总经理／财务负责人", note: "2021年加入顺丰，兼任KLN执行董事及首席战略主管" },
+      { name: "甘玲", role: "副总经理／董事会秘书／联席公司秘书", note: "负责资本市场、公司治理与A+H信息披露协同" },
+      { name: "李胜", role: "副总经理", note: "自2016年重大重组完成起担任上市公司高级管理人员" },
+      { name: "黄偲海、孙海金", role: "副总经理", note: "2025年12月获聘；孙海金同时长期负责顺丰同城" },
     ],
     businesses: [
       { name: "时效快递与速运大件", role: "利润核心", signal: "2025年时效快递收入1,310.5亿元；速运及大件管理口径净利润106.0亿元" },
@@ -61,24 +99,61 @@ const profiles: Record<string, Profile> = {
     watchlist: ["票均收入与时效件收入增速", "人工成本率和网络利用率", "供应链及国际分部利润率", "KLN商誉减值安全垫", "集团及分部ROIC"],
     boundary: "集团ROIC为研究代理值，只适合观察趋势；缺少分部投入资本与资本成本，不能证明飞机、枢纽或中转场单项创造经济利润。KLN协同活动存在，但交叉销售、成本节约与剔除运价后的回报仍无法完整拆分。",
     closure: "4份正式报告 · 308条递归依赖 · 独立复核通过",
+    sources: [
+      { label: "顺丰控股2025年年度报告", href: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003062.pdf" },
+      { label: "顺丰官网：公司介绍与发展历程", href: "https://www.sf-express.com/chn/sc/about" },
+      { label: "顺丰30周年官方回顾", href: "https://www.sf-express.com/chn/sc/news/181" },
+    ],
   },
   "zto-express": {
     name: "中通快递", englishName: "ZTO Express", code: "LOG-CN-EXP-002", market: "中国 · 电商快递", model: "合作伙伴网络", accent: "zto",
     thesis: "中通仍是国内快递规模龙头，核心中转干线效率和公司现金创造能力成立；但2025年没有继续扩大份额，大客户直服成本吞噬了传统网络降本收益，而合作伙伴经济健康仍不可见。",
     identity: [
-      ["公司定位", "电商快递规模平台", "2025年完成385.17亿件，测算全国份额19.36%"],
-      ["组织方式", "合作伙伴网络", "伙伴拥有定价与日常经营自主权；上市公司主要覆盖核心中转干线边界"],
-      ["效率核心", "规模密度与干线降本", "单票干线成本由2021年0.52元降至2025年约0.36元"],
-      ["收入转向", "企业客户直服", "企业客户收入占比由2023年8.6%升至2025年28.3%"],
-      ["当前阶段", "规模领先、结构重构", "传统网络降本仍在，但新增取派成本压低合并利润率"],
-      ["档案口径", "2021—2025", "人民币合并口径；不把上市公司效率外推为合作伙伴全网ROIC"],
+      ["业务出生", "2002-05-08", "中通快递业务在中国成立；2015年另设开曼上市主体"],
+      ["总部", "中国 · 上海", "主要执行办公室位于上海市青浦区华志路1685号"],
+      ["创始人", "赖梅松", "创始人、董事长兼首席执行官，至今保持经营与投票控制"],
+      ["上市主体", "ZTO Express (Cayman) Inc.", "2015年4月在开曼设立，通过协议安排控制主要中国运营实体"],
+      ["控制方式", "双层股权 + VIE", "创始人持有27.5%经济权益、78.7%投票权；境内运营依赖合同控制"],
+      ["组织边界", "合作伙伴网络", "总部控制核心中转干线，合作伙伴负责揽收与末端派送"],
+    ],
+    ownership: [
+      { holder: "赖梅松／Zto Lms Holding", stake: "27.5%经济权益", control: "约78.7%投票权；创始人拥有Class B高投票权股份" },
+      { holder: "阿里巴巴集团", stake: "9.3%经济权益", control: "约2.7%投票权；2018年由阿里与菜鸟牵头战略入股" },
+      { holder: "境内VIE股东", stake: "运营公司100%", control: "赖梅松持境内中通快递34.35%，并经投票权委托安排控制股东权利" },
+    ],
+    listings: [
+      { market: "纽约证券交易所", code: "NYSE: ZTO", date: "2016-10-27", note: "ADS首次公开发行约14亿美元" },
+      { market: "香港联合交易所", code: "2057.HK", date: "2020-09-29", note: "先以第二上市进入香港；2023-05-01转为双重主要上市" },
     ],
     timeline: [
-      { year: "2021", title: "规模基座形成", detail: "全年包裹量222.89亿件，单票干线成本0.52元；后续五年的核心主线是密度增长与单位成本下降。", evidence: "F0034 · F0046" },
-      { year: "2022", title: "件量继续扩张", detail: "包裹量增至243.89亿件，单票干线成本降至0.51元；公司核心网络开始体现更高密度。", evidence: "F0035 · F0047" },
-      { year: "2023", title: "客户结构开始变化", detail: "包裹量302.02亿件；企业客户占快递服务收入8.6%，网络伙伴仍贡献91.4%。", evidence: "F0036 · F0087 · F0090" },
-      { year: "2024", title: "规模与现金流继续增长", detail: "包裹量340.10亿件；企业客户占比升至14.9%，自由现金流代理值55.29亿元。", evidence: "F0037 · F0091 · CALC0029" },
-      { year: "2025", title: "从传统网络向直服重构", detail: "包裹量385.17亿件但份额微降；企业客户占比升至28.3%，约55亿元新增成本来自服务大客户。", evidence: "F0092 · F0096 · CALC0039 · F0085" },
+      { year: "2002", title: "中通快递成立", detail: "赖梅松创办中通，以网络伙伴模式连接总部中转干线与地方揽派网络。", evidence: "中通投资者关系公司简介" },
+      { year: "2015", title: "搭建开曼上市架构", detail: "ZTO Express (Cayman) Inc.于4月8日设立，上市主体与中国运营公司通过VIE协议连接。", evidence: "2025 Form 20-F" },
+      { year: "2016", title: "纽约上市", detail: "ADS在纽交所挂牌，发行规模约14亿美元，为核心中转、干线与自动化扩张提供资本。", evidence: "中通IPO公告" },
+      { year: "2018", title: "阿里与菜鸟战略入股", detail: "投资者以13.8亿美元取得约10%权益，合作重点包括末端、仓储、跨境与物流数字化。", evidence: "阿里巴巴官方公告" },
+      { year: "2020", title: "香港第二上市", detail: "在香港联交所发行Class A普通股并以2057挂牌，形成美国与香港双市场融资平台。", evidence: "中通香港发售公告" },
+      { year: "2023", title: "转为双重主要上市", detail: "香港上市地位自5月1日起由第二上市转为主要上市。", evidence: "中通2023年一季报" },
+      { year: "2025", title: "客户结构重构", detail: "包裹量385.17亿件，但企业客户收入占比升至28.3%，大客户直服成本改变传统总部单位经济。", evidence: "F0092 · F0096 · F0085" },
+    ],
+    capitalMoves: [
+      { year: "2016", title: "纽交所IPO", detail: "发行7,210万份ADS，发行价19.50美元，基础发行规模约14亿美元。" },
+      { year: "2018", title: "阿里／菜鸟战略投资", detail: "投资13.8亿美元取得约10%权益，强化电商生态与智能物流合作。" },
+      { year: "2020", title: "香港全球发售", detail: "全球发售合计5,175万股Class A普通股，公开发售价每股218港元。" },
+      { year: "2023", title: "双重主要上市", detail: "不新增一套经营实体，但提高香港市场监管与资本市场承接能力。" },
+    ],
+    strategyStages: [
+      { period: "2002—2015", title: "搭建网络伙伴平台", detail: "总部集中投资分拨、干线与技术，伙伴扩展地方揽派覆盖。" },
+      { period: "2016—2020", title: "规模与基础设施优先", detail: "借上市融资扩充中转自动化和自有干线，市场份额快速提升。" },
+      { period: "2018—2022", title: "电商协同与数字化", detail: "阿里／菜鸟入股后加强电子面单、末端、仓储和智能物流合作。" },
+      { period: "2023—2024", title: "密度效率与现金回报", detail: "件量密度和核心网络单票成本改善，资本开支强度下降。" },
+      { period: "2025—至今", title: "伙伴收费 → 企业客户直服", detail: "企业客户比重快速上升，总部承担更多取派服务成本，利润结构进入重构期。" },
+    ],
+    management: [
+      { name: "赖梅松", role: "创始人／董事长／CEO", note: "自公司创立起担任CEO，并通过高投票权股份保持控制" },
+      { name: "朱晶熙", role: "总裁", note: "负责集团日常经营管理" },
+      { name: "颜惠萍", role: "首席财务官", note: "负责财务、资本市场与公司披露" },
+      { name: "胡红群", role: "董事／首席运营官", note: "自2017年担任COO，负责核心运营体系" },
+      { name: "王吉雷", role: "董事／基础设施管理副总裁", note: "负责分拨、干线等核心基础设施管理" },
+      { name: "赖建昌、张建锋", role: "海外运营／公共关系副总裁", note: "分别覆盖海外业务与公共关系职能" },
     ],
     businesses: [
       { name: "网络伙伴服务", role: "传统收入核心", signal: "占快递服务收入比重从2023年91.4%降至2025年71.7%" },
@@ -102,24 +177,67 @@ const profiles: Record<string, Profile> = {
     watchlist: ["件量增速相对行业增速", "企业客户收入与独立毛利", "单票其他营业成本", "合作伙伴退出与融资应收逾期", "公司自由现金流与物业设备周转"],
     boundary: "上市公司利润率和现金流不能代表合作伙伴端完整经营回报。已批准记录未提供合作伙伴端投入资本，因此不制作全网ROIC，也不把公司层面的轻资产直接解释为全网效率。",
     closure: "1份正式报告 · 163条递归依赖 · 独立复核通过",
+    sources: [
+      { label: "中通2025 Form 20-F", href: "https://www.sec.gov/Archives/edgar/data/1677250/000110465926044613/zto-20251231x20f.htm" },
+      { label: "中通投资者关系：公司简介", href: "https://zto.investorroom.com/" },
+      { label: "中通2016年IPO公告", href: "https://zto.investorroom.com/2016-10-26-ZTO-Announces-Pricing-of-Initial-Public-Offering" },
+      { label: "阿里与菜鸟2018年战略投资公告", href: "https://www.alibabagroup.com/en-US/document-1491482559102582784" },
+    ],
   },
   "dhl-group": {
     name: "DHL Group", englishName: "DHL Group", code: "LOG-DE-GLB-001", market: "德国 · 全球综合物流", model: "五个经营分部", accent: "dhl",
     thesis: "DHL的核心优势不是某一条运输线路，而是Express、货代、合同物流、跨境电商和德国邮政包裹五个网络的组合。2025年收入下降而EBIT增长，但Express仍是利润中枢。",
     identity: [
-      ["公司定位", "全球综合物流集团", "覆盖时限快递、货代、合同物流、电商物流及德国邮政包裹"],
-      ["组织方式", "五个经营分部", "不同网络拥有不同资本强度、周期暴露与利润率"],
-      ["利润中枢", "Express", "2025年EBIT 31.62亿欧元，相当于集团EBIT的51.81%"],
-      ["全球边界", "220+国家和地区监管", "网络覆盖也是贸易、制裁、海关、IT与碳成本的暴露面"],
-      ["当前阶段", "疫情高点后修复", "2025年收入下降但EBIT率由6.99%回升至7.37%"],
-      ["档案口径", "2021—2025", "欧元合并报表；2021—2024为2025年报列示的调整后比较数"],
+      ["双重起源", "1969 / 1995", "DHL品牌创立于1969年；现集团法律母体Deutsche Post AG形成于1995年邮政改革"],
+      ["总部", "德国 · 波恩", "集团总部位于波恩；全球业务由集团中心与五个经营分部共同管理"],
+      ["品牌创始人", "Dalsey · Hillblom · Lynn", "三人姓氏首字母组成DHL；现集团本身不存在单一创业者"],
+      ["当前法律主体", "Deutsche Post AG", "集团自2023年使用DHL Group名称；母公司拟于2026-09-01登记更名为DHL AG"],
+      ["控制方式", "无单一控制股东", "德国国有开发银行KfW为最大股东，但持股不足控制权门槛"],
+      ["治理结构", "管理委员会 + 监事会", "德国股份公司双层治理；五分部分别由管理委员会成员负责"],
+    ],
+    ownership: [
+      { holder: "KfW Bankengruppe", stake: "17.727%", control: "最大单一股东；德国联邦政府背景，但不构成单独多数控制" },
+      { holder: "公众流通股东", stake: "78.837%", control: "机构与个人投资者广泛持有" },
+      { holder: "Deutsche Post AG库存股", stake: "3.436%", control: "公司自持股份；数据截至2026-06-30" },
+    ],
+    listings: [
+      { market: "法兰克福／Xetra", code: "DHL", date: "2000-11-20", note: "受监管市场Prime Standard；ISIN DE0005552004，DAX成分股" },
+      { market: "美国场外ADR", code: "DHLGY", date: "Level I ADR", note: "两份ADR对应一股德国普通股，不是美国主要上市" },
     ],
     timeline: [
-      { year: "2021", title: "高景气盈利期", detail: "收入817.47亿欧元、EBIT 79.78亿欧元，EBIT率9.76%，处于五年较高水平。", evidence: "F0001—F0004 · CALC0001" },
-      { year: "2022", title: "五年周期高点", detail: "收入944.36亿欧元、EBIT 84.36亿欧元，均为五年峰值；这一基数不宜外推为常态。", evidence: "F0006—F0009" },
-      { year: "2023", title: "高运价周期退潮", detail: "收入回落至817.58亿欧元，EBIT降至63.43亿欧元；集团进入利润率重新定价阶段。", evidence: "F0011—F0014" },
-      { year: "2024", title: "利润率触底", detail: "收入841.86亿欧元、EBIT 58.86亿欧元，五年EBIT率低点为6.99%。", evidence: "F0016—F0019 · CALC0004" },
-      { year: "2025", title: "组合韧性开始显现", detail: "收入下降1.58%而EBIT增长3.69%；三个分部增量扣除货代下降后形成84百万欧元单年净对冲。", evidence: "CALC0006—0007 · CALC0033" },
+      { year: "1969", title: "DHL品牌诞生", detail: "Adrian Dalsey、Larry Hillblom与Robert Lynn创立跨境快递公司，品牌名来自三位创始人的姓氏首字母。", evidence: "DHL Group官方历史" },
+      { year: "1995", title: "Deutsche Post AG成立", detail: "德国邮政改革把原Deutsche Bundespost的邮政业务改造为股份公司，形成现集团法律母体。", evidence: "DHL Group官方30周年回顾" },
+      { year: "1999—2000", title: "国际并购与私有化上市", detail: "收购Danzas与AEI，并于2000年11月在法兰克福上市，国家持股开始逐步下降。", evidence: "DHL Group官方历史" },
+      { year: "1998—2002", title: "逐步收购DHL", detail: "Deutsche Post分阶段收购DHL Worldwide Express，2002年成为全资子公司。", evidence: "DHL Group官方历史" },
+      { year: "2005", title: "收购Exel", detail: "以大型合同物流与货代资产补齐全球供应链版图，集团由邮政企业彻底转向综合物流。", evidence: "DHL Group上市20周年回顾" },
+      { year: "2008—2009", title: "退出银行、整合物流", detail: "逐步出售Postbank，并以Strategy 2015整合Express、货代与Supply Chain客户和流程。", evidence: "2026年重组报告" },
+      { year: "2022—2024", title: "专业并购与Strategy 2030", detail: "收购J.F. Hillebrand，随后发布Strategy 2030，把可持续增长聚焦于高潜力市场和行业。", evidence: "DHL Group官方历史与战略页" },
+      { year: "2023", title: "集团品牌统一为DHL Group", detail: "集团运营名称由Deutsche Post DHL Group调整为DHL Group，股票简称同步改为DHL；法律主体仍为Deutsche Post AG。", evidence: "DHL Group强制公告" },
+      { year: "2026", title: "法律结构现代化", detail: "股东会批准把德国邮政包裹业务下沉至独立子公司，并拟将上市母公司更名DHL AG；计划2026-09-01登记生效。", evidence: "DHL Group公司结构现代化页面" },
+    ],
+    capitalMoves: [
+      { year: "1999", title: "Danzas、AEI与Postbank", detail: "并购建立国际货代能力，同时曾把金融服务纳入集团边界。" },
+      { year: "2002", title: "DHL全资化", detail: "把全球时限快递网络纳入德国邮政集团，成为国际化的决定性转折。" },
+      { year: "2005", title: "收购Exel", detail: "显著扩大合同物流和全球货代业务；同年多数股份转为私人持有。" },
+      { year: "2008—2009", title: "出售Postbank", detail: "从金融多元化退回物流主业，并进入跨分部整合阶段。" },
+      { year: "2022—2025", title: "专业能力补强", detail: "收购J.F. Hillebrand及CRYOPDP等资产，聚焦海运特种物流与医药健康供应链。" },
+      { year: "2026", title: "德国邮政业务法律下沉", detail: "重组不改变五分部管理口径，但把上市母公司与德国邮政运营实体法律边界分开。" },
+    ],
+    strategyStages: [
+      { period: "1995—2000", title: "国营邮政 → 上市公司", detail: "完成公司化、私有化与资本市场上市。" },
+      { period: "1998—2007", title: "收购驱动全球化", detail: "借Danzas、DHL、Exel和Blue Dart形成全球快递、货代与合同物流版图。" },
+      { period: "2008—2019", title: "剥离金融、整合物流", detail: "出售Postbank并推进跨分部客户、IT和流程整合。" },
+      { period: "2020—2024", title: "疫情高峰与绿色物流", detail: "网络盈利达到高点，同时把脱碳和电商物流纳入核心战略。" },
+      { period: "2024—2030", title: "Accelerate Sustainable Growth", detail: "在生命科学、医疗、新能源、地理增长市场和电商等领域做有选择的增长。" },
+    ],
+    management: [
+      { name: "Tobias Meyer", role: "集团首席执行官", note: "2023年起任CEO，合同延长至2031年3月" },
+      { name: "Melanie Kreis", role: "首席财务官", note: "任期至2027年5月；Joe Joseph将于2027年6月接任" },
+      { name: "John Pearson", role: "Express负责人", note: "负责集团利润中枢DHL Express" },
+      { name: "Oscar de Bok", role: "Global Forwarding, Freight负责人", note: "2025年8月起负责全球货代分部" },
+      { name: "Hendrik Venter", role: "Supply Chain负责人", note: "2025年8月加入集团管理委员会" },
+      { name: "Pablo Ciano／Nikola Hagleitner", role: "eCommerce／德国邮政包裹负责人", note: "分别管理跨境电商物流和德国本土邮政包裹" },
+      { name: "Thomas Ogilvie", role: "人力资源负责人", note: "管理委员会成员；集团采用德国双层共同决策治理" },
     ],
     businesses: [
       { name: "Express", role: "利润中枢", signal: "外部收入238.05亿欧元，EBIT率代理值13.28%" },
@@ -143,6 +261,13 @@ const profiles: Record<string, Profile> = {
     watchlist: ["Express TDI货量", "货代收入与利润率", "公司ROIC相对管理门槛", "自由现金流口径与净债务", "贸易、IT、海关和碳成本"],
     boundary: "2021—2024五年比较数据是2025年报列示的调整后比较数。与UPS和FedEx的币种、财年及业务组合不同，集团利润率只能方向比较，不能直接证明单件效率或网络质量高低。",
     closure: "1份正式报告 · 100条递归依赖 · 独立复核通过",
+    sources: [
+      { label: "DHL Group官方历史", href: "https://group.dhl.com/en/about-us/the-group/history.html" },
+      { label: "DHL Group股票与上市资料", href: "https://group.dhl.com/en/investors/shares/share-performance.html" },
+      { label: "DHL Group股东结构（2026-06-30）", href: "https://group.dhl.com/en/investors/shares/shareholder-structure.html" },
+      { label: "DHL Group管理委员会", href: "https://group.dhl.com/en/about-us/management/board-of-management.html" },
+      { label: "2026年公司结构现代化说明", href: "https://group.dhl.com/en/about-us/the-group/strategy/modernization-corporate-structure.html" },
+    ],
   },
 };
 
@@ -182,30 +307,52 @@ export function CompanyProfile({ slug }: { slug: string }) {
         <div className="profile-breadcrumb">档案索引 / {profile.code} / 正式发布</div>
         <div className="profile-title-row">
           <div><p>{profile.market}</p><h1>{profile.name}</h1><span>{profile.englishName} · {profile.model}</span></div>
-          <div className="profile-seal">独立复核<br /><b>通过</b></div>
+          <div className="profile-seal">经营研究<br /><b>已复核</b></div>
         </div>
         <p className="profile-thesis">{profile.thesis}</p>
         <nav className="profile-jumps" aria-label="档案章节导航">
-          <a href="#identity">公司身份</a><a href="#trajectory">发展轨迹</a><a href="#businesses">业务组合</a><a href="#financials">五年读数</a><a href="#questions">核心问题</a>
+          <a href="#identity">出生证明</a><a href="#ownership">所有权</a><a href="#trajectory">里程碑</a><a href="#capital">资本履历</a><a href="#management">管理层</a><a href="#businesses">商业分析</a>
         </nav>
       </section>
 
       <section className="profile-section profile-identity" id="identity" aria-labelledby="identity-title">
-        <div className="profile-section-title"><span>01 / 公司身份</span><h2 id="identity-title">先理解它是谁</h2></div>
+        <div className="profile-section-title"><span>01 / 出生证明</span><h2 id="identity-title">这家公司从哪里来</h2></div>
         <div className="identity-grid">
           {profile.identity.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><p>{note}</p></article>)}
         </div>
       </section>
 
+      <section className="profile-section profile-ownership" id="ownership" aria-labelledby="ownership-title">
+        <div className="profile-section-title"><span>02 / 所有权与上市</span><h2 id="ownership-title">谁拥有，谁控制</h2></div>
+        <div className="ownership-layout">
+          <div className="ownership-panel"><h3>股权与控制权</h3>{profile.ownership.map((item) => <article key={item.holder}><div><strong>{item.holder}</strong><b>{item.stake}</b></div><p>{item.control}</p></article>)}</div>
+          <div className="ownership-panel"><h3>资本市场履历</h3>{profile.listings.map((item) => <article key={item.code}><div><strong>{item.market}</strong><b>{item.code}</b></div><p><time>{item.date}</time>{item.note}</p></article>)}</div>
+        </div>
+      </section>
+
       <section className="profile-section profile-trajectory" id="trajectory" aria-labelledby="trajectory-title">
-        <div className="profile-section-title"><span>02 / 发展轨迹</span><h2 id="trajectory-title">2021—2025 发生了什么</h2></div>
+        <div className="profile-section-title"><span>03 / 重要里程碑</span><h2 id="trajectory-title">不是年表，是转折点</h2></div>
         <div className="timeline-list">
           {profile.timeline.map((item) => <article key={item.year}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}
         </div>
       </section>
 
+      <section className="profile-section profile-capital" id="capital" aria-labelledby="capital-title">
+        <div className="profile-section-title"><span>04 / 资本与战略</span><h2 id="capital-title">边界如何被重新画过</h2></div>
+        <div className="capital-layout">
+          <div><h3>融资、并购与分拆</h3><div className="capital-list">{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
+          <div><h3>战略转型阶段</h3><div className="capital-list">{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
+        </div>
+      </section>
+
+      <section className="profile-section profile-management" id="management" aria-labelledby="management-title">
+        <div className="profile-section-title"><span>05 / 当前管理层</span><h2 id="management-title">谁在做关键决策</h2></div>
+        <div className="management-grid">{profile.management.map((item) => <article key={item.name}><span>{item.role}</span><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
+        <p className="as-of-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
+      </section>
+
       <section className="profile-section" id="businesses" aria-labelledby="businesses-title">
-        <div className="profile-section-title"><span>03 / 业务组合</span><h2 id="businesses-title">收入、利润与网络角色</h2></div>
+        <div className="profile-section-title"><span>06 / 业务组合</span><h2 id="businesses-title">收入、利润与网络角色</h2></div>
         <div className="business-table" role="table" aria-label={`${profile.name}业务组合`}>
           <div className="business-head" role="row"><span>业务</span><span>组合角色</span><span>2025经济信号</span></div>
           {profile.businesses.map((item) => <div className="business-row" role="row" key={item.name}><strong>{item.name}</strong><span>{item.role}</span><p>{item.signal}</p></div>)}
@@ -213,7 +360,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
       </section>
 
       <section className="profile-section profile-financials" id="financials" aria-labelledby="financials-title">
-        <div className="profile-section-title"><span>04 / 五年读数</span><h2 id="financials-title">看趋势，不只看一年</h2></div>
+        <div className="profile-section-title"><span>07 / 五年读数</span><h2 id="financials-title">看趋势，不只看一年</h2></div>
         <div className="table-scroll"><table className="five-year-table"><thead><tr><th>指标</th>{["2021", "2022", "2023", "2024", "2025"].map((year) => <th key={year}>{year}</th>)}</tr></thead><tbody>
           {profile.fiveYear.map(([label, ...values]) => <tr key={label}><th>{label}</th>{values.map((value, index) => <td key={`${label}-${index}`}>{value}</td>)}</tr>)}
         </tbody></table></div>
@@ -221,14 +368,14 @@ export function CompanyProfile({ slug }: { slug: string }) {
       </section>
 
       <section className="profile-section profile-metrics" aria-labelledby="metrics-title">
-        <div className="profile-section-title"><span>05 / 指标卡</span><h2 id="metrics-title">2025 核心读数</h2></div>
+        <div className="profile-section-title"><span>08 / 指标卡</span><h2 id="metrics-title">2025 核心读数</h2></div>
         <div className="profile-metric-grid">
           {profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}
         </div>
       </section>
 
       <section className="profile-section" id="questions" aria-labelledby="questions-title">
-        <div className="profile-section-title"><span>06 / 直接回答</span><h2 id="questions-title">核心商业问题</h2></div>
+        <div className="profile-section-title"><span>09 / 直接回答</span><h2 id="questions-title">核心商业问题</h2></div>
         <div className="question-list">
           {profile.questions.map((item, index) => (
             <article key={item.question}>
@@ -240,12 +387,14 @@ export function CompanyProfile({ slug }: { slug: string }) {
       </section>
 
       <section className="profile-section profile-watch" aria-labelledby="watch-title">
-        <div className="profile-section-title"><span>07 / 后续跟踪</span><h2 id="watch-title">未来应看什么</h2></div>
+        <div className="profile-section-title"><span>10 / 后续跟踪</span><h2 id="watch-title">未来应看什么</h2></div>
         <ol>{profile.watchlist.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</li>)}</ol>
       </section>
 
       <section className="profile-boundary">
-        <span>证据边界</span><p>{profile.boundary}</p><footer><i />{profile.closure}</footer>
+        <span>证据边界</span><p>{profile.boundary}</p>
+        <div className="source-links"><strong>公司身份与履历来源</strong>{profile.sources.map((source) => <a href={source.href} target="_blank" rel="noreferrer" key={source.href}>{source.label} ↗</a>)}</div>
+        <footer><i />身份履历：官方一手资料核验 · 经营研究：{profile.closure}</footer>
       </section>
 
       <footer className="profile-footer"><a href="/">查看其他公司</a><a href="/#comparison">进入横向比较 →</a></footer>
