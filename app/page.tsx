@@ -73,6 +73,9 @@ export default function Home() {
                   <div><span>持续跟踪</span><p>{company.watch}</p></div>
                 </div>
               </details>
+              <a className="read-button" href={`/companies/${company.id}`}>
+                阅读完整档案 <span aria-hidden="true">→</span>
+              </a>
               <footer><span className="pulse" />{company.evidence}</footer>
             </article>
           ))}

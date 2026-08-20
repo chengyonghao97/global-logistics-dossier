@@ -4,13 +4,13 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-async function render() {
+async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("https://logistics-dossier.example/", { headers: { accept: "text/html" } }),
+    new Request(`https://logistics-dossier.example${path}`, { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -27,10 +27,29 @@ test("server-renders the verified logistics archive homepage", async () => {
   assert.match(html, /顺丰控股/);
   assert.match(html, /中通快递/);
   assert.match(html, /DHL Group/);
+  assert.equal((html.match(/阅读完整档案/g) ?? []).length >= 3, true);
+  assert.match(html, /href="\/companies\/sf-holding"/);
   assert.match(html, /每个判断，都能回到证据/);
   assert.match(html, /https?:\/\/[^"<]+\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/);
 });
+
+for (const [slug, name, marker] of [
+  ["sf-holding", "顺丰控股", "票均收入"],
+  ["zto-express", "中通快递", "合作伙伴网络"],
+  ["dhl-group", "DHL Group", "分部净对冲"],
+]) {
+  test(`renders readable company profile: ${slug}`, async () => {
+    const response = await render(`/companies/${slug}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, new RegExp(name));
+    assert.match(html, /核心商业问题/);
+    assert.match(html, new RegExp(marker));
+    assert.match(html, /返回公司索引/);
+    assert.doesNotMatch(html, /property="og:image"|name="twitter:image"/);
+  });
+}
 
 test("removes disposable starter assets and metadata", async () => {
   const [page, layout, packageJson] = await Promise.all([
