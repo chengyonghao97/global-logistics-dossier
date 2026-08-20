@@ -9,6 +9,10 @@ type Profile = {
   model: string;
   accent: string;
   thesis: string;
+  stage: string;
+  whyResearch: string;
+  strengths: Array<[string, string, string]>;
+  risks: Array<[string, string, string]>;
   identity: Array<[string, string, string]>;
   ownership: Array<{ holder: string; stake: string; control: string }>;
   listings: Array<{ market: string; code: string; date: string; note: string }>;
@@ -17,6 +21,12 @@ type Profile = {
   strategyStages: Array<{ period: string; title: string; detail: string }>;
   management: Array<{ name: string; role: string; note: string }>;
   businesses: Array<{ name: string; role: string; signal: string }>;
+  networkAssets: Array<[string, string, string]>;
+  unitEconomics: Array<[string, string, string]>;
+  technology: Array<[string, string, string]>;
+  competition: Array<[string, string, string]>;
+  relationships: Array<[string, string, string]>;
+  scenarios: Array<[string, string, string]>;
   fiveYear: Array<[string, string, string, string, string, string]>;
   metrics: Array<[string, string, string]>;
   questions: Array<{ question: string; answer: string; evidence: string }>;
@@ -30,6 +40,18 @@ const profiles: Record<string, Profile> = {
   "sf-holding": {
     name: "顺丰控股", englishName: "SF Holding", code: "LOG-CN-EXP-001", market: "中国 · 综合物流", model: "端到端直营", accent: "sf",
     thesis: "顺丰已经具备综合物流公司的业务边界，但利润核心仍是以直营组织、时效网络和航空能力支撑的高端速运。当前最重要的矛盾，是业务量快速增长与票均收入下降并存，而供应链及国际业务尚未形成与收入规模相称的利润。",
+    stage: "从业务拼图扩张，转入国际化兑现与资本效率验证阶段",
+    whyResearch: "顺丰把直营组织、航空枢纽、地面网络和综合物流业务放在同一集团边界内，是观察重网络物流公司如何把服务质量转化为现金流与资本回报的代表样本。",
+    strengths: [
+      ["直营时效闭环", "端到端直营使服务标准与网络调度更集中，监管测试中的满意度与72小时妥投率居前。", "F0302 · F0304—F0305"],
+      ["陆空仓一体网络", "运营管理111架全货机、340个国内中转场，并形成覆盖国内外的仓储资源。", "F0208—F0215"],
+      ["现金与回报修复", "2025年自由现金流代理值180.5亿元，集团ROIC代理值升至9.64%。", "CALC0094 · 研究报告"],
+    ],
+    risks: [
+      ["量价结构", "业务量增长25.4%的同时票均收入下降11.7%，需要继续拆分价格与产品组合影响。", "F0033—F0034 · F0057—F0060"],
+      ["国际利润兑现", "供应链及国际收入已达729.4亿元，但管理口径净利率只有0.26%。", "F0077 · F0179"],
+      ["重网络回报", "集团ROIC已修复，但缺少分部投入资本与利用率绝对值，无法证明单项资产回报。", "CALC0091—0094"],
+    ],
     identity: [
       ["业务出生", "1993 · 广东顺德", "王卫创办顺丰；业务起源与现上市法律主体不是同一条历史线"],
       ["总部", "中国 · 深圳", "办公地址位于深圳南山区；注册地位于深圳宝安区"],
@@ -83,6 +105,38 @@ const profiles: Record<string, Profile> = {
       { name: "供应链及国际", role: "第二增长曲线", signal: "收入729.4亿元、净利润1.88亿元，收入平台成立而利润率仅0.26%" },
       { name: "陆空仓网络", role: "共同基础设施", signal: "航空、车辆、中转场与仓网支撑时效和跨业务履约，同时抬高固定成本" },
     ],
+    networkAssets: [
+      ["航空网络", "2025年末运营管理111架全货机，其中90架为顺丰航空自有；航空能力服务于跨区域确定性时效。", "F0208—F0209"],
+      ["中转网络", "国内快递及快运中转场340个，海外中转场及分拣场地44个。", "F0211—F0212"],
+      ["仓储网络", "全球仓储资源超过1,500座、超过1,400万平方米；“资源”不等同全部自有资产。", "F0213 · F0215"],
+      ["网络协同", "超过6,000条城市对直发干线，干支线车辆利用率同比提高8%；未披露利用率绝对值。", "F0272—F0274"],
+    ],
+    unitEconomics: [
+      ["业务量", "2025年速运物流业务量166.3亿票，同比增长25.4%。", "F0033—F0034"],
+      ["票均收入", "研究口径13.7元／票，同比下降11.7%；产品结构会影响该指标。", "F0057—F0060"],
+      ["投入强度", "现金资本开支95.1亿元，资本开支强度降至3.08%，显示扩张转向存量网络提效。", "F0045 · CALC0099"],
+      ["利润集中度", "管理口径下速运及大件净利润106.0亿元，仍是集团主要利润来源。", "F0177—F0180"],
+    ],
+    technology: [
+      ["自动化分拣", "2025年新增约580套自动化分拣设备。", "规模化部署 · F0277"],
+      ["网络路由", "超过6,000条城市对直发干线支持减少中转与提升时效；投资回收期未披露。", "规模化部署 · F0272"],
+      ["数据与系统", "公司称2025年无重大数据安全事件；该表述未独立鉴证，不能写成零风险。", "公司披露 · F0308"],
+    ],
+    competition: [
+      ["对中通", "中通2025件量约为顺丰速运物流的2.3倍，电商件规模与单位效率形成压力；两者收入确认边界不同。", "同行坐标 · 中通正式档案"],
+      ["对京东物流", "京东物流披露的仓库数量与运营面积更大，是一体化供应链及仓配能力的直接参照。", "同行坐标 · 京东物流官方披露"],
+      ["对DHL Express", "DHL Express展示成熟全球时效网络的利润参照，但币种、地区与分部口径不能硬比。", "同行坐标 · DHL正式档案"],
+    ],
+    relationships: [
+      ["控制权", "王卫通过明德控股控制公司，创始人、实际控制人与经营负责人角色集中。", "2025年报"],
+      ["员工激励", "“共同成长”员工持股计划获赠2亿股，对应3.97%权益，用于中长期绑定。", "2025年报"],
+      ["国际协同", "嘉里物流把全球货代与供应链能力纳入集团，但协同利润与现金回报尚未完整拆分。", "KLN专题 · F0282—F0311"],
+    ],
+    scenarios: [
+      ["乐观", "票均收入趋稳、航空与枢纽利用率提高、国际利润率持续改善。", "利润增速高于收入，现金覆盖投入与股东回报"],
+      ["基准", "业务量维持增长、单位成本继续改善、国际业务保持低利润。", "利润温和增长，资本效率缓慢修复"],
+      ["风险", "票均收入继续较快下滑，单位成本改善不足，国际货代周期转弱。", "分部利润与现金流弱化，含租赁净债务上升"],
+    ],
     fiveYear: [
       ["营业收入（亿元）", "2,071.9", "2,674.9", "2,584.1", "2,844.2", "3,082.3"],
       ["归母净利润（亿元）", "42.7", "61.7", "82.3", "101.7", "111.2"],
@@ -108,6 +162,18 @@ const profiles: Record<string, Profile> = {
   "zto-express": {
     name: "中通快递", englishName: "ZTO Express", code: "LOG-CN-EXP-002", market: "中国 · 电商快递", model: "合作伙伴网络", accent: "zto",
     thesis: "中通仍是国内快递规模龙头，核心中转干线效率和公司现金创造能力成立；但2025年没有继续扩大份额，大客户直服成本吞噬了传统网络降本收益，而合作伙伴经济健康仍不可见。",
+    stage: "从规模与基础设施扩张，转入客户结构和利润模型重构阶段",
+    whyResearch: "中通把总部中转干线与合作伙伴末端经营分开，是研究加盟制物流网络规模效率、会计边界和伙伴经济透明度的关键样本。",
+    strengths: [
+      ["件量与密度", "2025年包裹量385.17亿件，全国份额代理值19.36%，仍居已比较同行前列。", "F0096 · CALC0036—0039"],
+      ["核心网络降本", "单票干线成本由2021年0.52元降至2025年约0.36元。", "CALC0001—0030"],
+      ["公司现金创造", "2025年自由现金流代理值58.68亿元，连续三年为正。", "正式档案 · 资本回报模型"],
+    ],
+    risks: [
+      ["伙伴经济不可见", "合作伙伴利润、现金流、退出率和末端派费披露不足，无法判断全网回报。", "F0117—F0118"],
+      ["大客户成本", "企业客户占比升至28.3%，其他营业成本增量吞噬传统干线和中转降本。", "F0083—F0092"],
+      ["结构与合规", "VIE合同控制、未办证土地和快递监管要求构成持续结构风险。", "F0017 · F0114—F0116"],
+    ],
     identity: [
       ["业务出生", "2002-05-08", "中通快递业务在中国成立；2015年另设开曼上市主体"],
       ["总部", "中国 · 上海", "主要执行办公室位于上海市青浦区华志路1685号"],
@@ -161,6 +227,38 @@ const profiles: Record<string, Profile> = {
       { name: "中转与干线网络", role: "效率底座", signal: "干线及中转成本率继续改善，是规模优势可被直接观察的部分" },
       { name: "合作伙伴端", role: "关键边界外经济体", signal: "伙伴利润、现金流、退出率和末端派费披露不足，是档案最大缺口" },
     ],
+    networkAssets: [
+      ["组织边界", "上市公司负责核心中转、干线与平台能力，合作伙伴经营揽收和末端派送；两端经济不能混为一体。", "F0093 · F0117"],
+      ["网络吞吐", "2025年完成385.17亿件包裹，同比增长13.3%，规模密度仍是成本基础。", "F0096"],
+      ["资产密度", "物业设备周转代理值继续提高，但只覆盖上市公司合并边界，不含伙伴端资本。", "CALC0001—0030"],
+      ["信息缺口", "本轮发布闭包未给出统一口径的网点、车辆与末端资产总量，因此不制作“全网资产规模”排名。", "证据边界"],
+    ],
+    unitEconomics: [
+      ["单票干线成本", "约0.36元，较2021年的0.52元持续下降。", "CALC0001—0030"],
+      ["单票中转成本", "2025年约0.26元，传统核心网络仍在降本。", "F0134—F0139 · CALC0051—0053"],
+      ["单票营业利润", "由2024年的0.35元降至2025年的0.27元，网络降本未转化为合并利润提升。", "单位经济表"],
+      ["客户结构", "企业客户收入占比28.3%、同比增长111.8%，总部承担更多取派服务成本。", "F0085 · F0092"],
+    ],
+    technology: [
+      ["核心平台", "总部集中承担分拨、干线和平台能力建设，技术投入服务于路由、吞吐和伙伴协同。", "公司组织披露"],
+      ["成熟度判断", "网络规模与单票成本变化支持系统已进入规模化运营，但本版不把效率改善全部归因于技术。", "研究推断 · 单位经济链"],
+      ["尚缺数据", "发布闭包没有形成可比的自动化设备数、研发投入和技术项目收益，因此这些字段明确留白。", "无法确认"],
+    ],
+    competition: [
+      ["规模位置", "2025年全国份额代理值19.36%，仍高于圆通、申通和韵达，但同比约下降0.07个百分点。", "CALC0036—0048"],
+      ["价格环境", "行业收入／件与中通合并收入／件口径不同，只能观察方向，不能直接比较价格高低。", "F0140 · CALC0033—0035"],
+      ["边界限制", "上市公司利润率不能代表合作伙伴端回报，因此不与顺丰或DHL做简单利润率排名。", "横向比较正式档案"],
+    ],
+    relationships: [
+      ["创始人控制", "赖梅松持有27.5%经济权益、约78.7%投票权，经营权与高投票权集中。", "2025 Form 20-F"],
+      ["网络伙伴", "伙伴具有定价和日常经营自主权，可按协议退出，是服务覆盖也是核心关系风险。", "F0117—F0118"],
+      ["战略股东", "阿里巴巴持有9.3%经济权益；2018年投资围绕末端、仓储、跨境与数字物流合作。", "2025 Form 20-F · 阿里公告"],
+    ],
+    scenarios: [
+      ["改善", "份额企稳，企业客户收入增量覆盖取派成本，伙伴经营信号稳定。", "利润率与自由现金流同步改善"],
+      ["基准", "份额大致稳定，干线与中转继续小幅降本，其他成本维持高位。", "规模地位稳定，利润率低于旧模式"],
+      ["承压", "份额继续下降，行业价格走弱，伙伴融资违约、退出或服务问题上升。", "总部降本不足以抵消价格与末端压力"],
+    ],
     fiveYear: [
       ["包裹量（亿件）", "222.89", "243.89", "302.02", "340.10", "385.17"],
       ["合并收入／件", "1.36元", "1.45元", "1.27元", "1.30元", "1.27元"],
@@ -187,6 +285,18 @@ const profiles: Record<string, Profile> = {
   "dhl-group": {
     name: "DHL Group", englishName: "DHL Group", code: "LOG-DE-GLB-001", market: "德国 · 全球综合物流", model: "五个经营分部", accent: "dhl",
     thesis: "DHL的核心优势不是某一条运输线路，而是Express、货代、合同物流、跨境电商和德国邮政包裹五个网络的组合。2025年收入下降而EBIT增长，但Express仍是利润中枢。",
+    stage: "从全球网络整合，转入可持续增长与法律结构现代化阶段",
+    whyResearch: "DHL把时限快递、货代、合同物流、电商物流和本土邮政包裹纳入同一集团，是观察全球物流组合、周期暴露和资本回报的基准样本。",
+    strengths: [
+      ["五分部组合", "五个经营分部覆盖不同客户、区域和物流环节，2025年观察到84百万欧元单年净对冲。", "F0059 · CALC0029—0034"],
+      ["Express利润中枢", "Express EBIT为31.62亿欧元，外部收入EBIT率代理值约13.28%。", "F0030—F0044"],
+      ["回报高于门槛", "公司ROIC 13.9%，高于统一管理用WACC 8.5%约5.4个百分点。", "F0025—F0028 · CALC0026"],
+    ],
+    risks: [
+      ["贸易与关税", "Express TDI日均票量下降9.4%，公司将美国贸易和关税政策变化列为主要原因。", "F0047"],
+      ["IT与合规", "全球清关、跟踪和分拨依赖系统，并受超过220个国家和地区监管。", "F0050—F0051 · F0068"],
+      ["碳与燃料", "航空、公路网络持续暴露于碳价、燃料与可持续燃料供给。", "F0048—F0049 · F0053"],
+    ],
     identity: [
       ["双重起源", "1969 / 1995", "DHL品牌创立于1969年；现集团法律母体Deutsche Post AG形成于1995年邮政改革"],
       ["总部", "德国 · 波恩", "集团总部位于波恩；全球业务由集团中心与五个经营分部共同管理"],
@@ -244,6 +354,38 @@ const profiles: Record<string, Profile> = {
       { name: "Global Forwarding, Freight", role: "周期敏感业务", signal: "外部收入173.02亿欧元；2025年较低货运费率压低收入与利润" },
       { name: "Supply Chain", role: "合同物流稳定器", signal: "外部收入176.89亿欧元、EBIT 11.61亿欧元" },
       { name: "eCommerce + 德国邮政包裹", role: "区域与产品补充", signal: "2025年两项EBIT合计14.11亿欧元，对冲部分货代承压" },
+    ],
+    networkAssets: [
+      ["全球覆盖", "国际货物运输受超过220个国家和地区的进出口及过境监管约束，覆盖也是合规暴露面。", "F0050 · F0068"],
+      ["Express网络", "全球航空与地面网络承载时限件，是集团利润中枢；本版没有统一机队与直营网点总量。", "分部披露 · 证据边界"],
+      ["货代网络", "Global Forwarding, Freight采购航空、海运和陆运运力，资产边界不同于自营运输网络。", "2025年报业务描述"],
+      ["合同与本土网络", "Supply Chain经营仓储和增值服务合同，德国邮政包裹承担本土邮政与包裹网络。", "F0059 · 2025年报"],
+    ],
+    unitEconomics: [
+      ["集团EBIT率", "2025年7.37%，较2024年6.99%回升，但仍低于疫情高点。", "CALC0001—0007"],
+      ["Express利润率", "按外部收入计算约13.28%，为五分部中最高的利润率代理值。", "CALC0019—0023"],
+      ["分部净对冲", "Supply Chain、eCommerce和德国邮政包裹增量扣除货代下降后为84百万欧元，仅解释2025单年。", "CALC0029—0034"],
+      ["现金转化", "自由现金流22.95亿欧元；剔除并购处置为32亿欧元，两种口径不可混用。", "F0022 · F0029"],
+    ],
+    technology: [
+      ["系统依赖", "国际运输、清关、跟踪和分拨高度依赖IT连续性，公司把信息安全列为中等重要性潜在风险。", "规模化部署 · F0051"],
+      ["跨分部协同", "集团历史上持续整合客户、IT和流程，但本轮只验证2025年财务对冲，不把它外推为长期技术协同。", "研究边界"],
+      ["尚缺数据", "本版没有建立可比的自动化率、研发投入和技术收益指标，后续需按分部补录。", "无法确认"],
+    ],
+    competition: [
+      ["对UPS", "UPS 2025经营利润率8.9%，高于DHL集团7.37%；业务集中度和币种不同，只能方向比较。", "UPS 10-K · DHL正式档案"],
+      ["对FedEx", "FedEx 2026财年GAAP经营利润率约5.77%，低于DHL集团；财年截至时间不同。", "FedEx官方全年业绩"],
+      ["真正可比单元", "集团总利润率不能证明网络效率高低，仍需拆到国际快递、国内包裹、合同物流和货代。", "竞争位置结论"],
+    ],
+    relationships: [
+      ["股东结构", "KfW持股17.727%为最大单一股东，公众流通股东广泛持有，不存在单一多数控制。", "DHL股东结构页"],
+      ["双层治理", "管理委员会负责经营、监事会监督；五个分部分别由管理委员会成员负责。", "DHL管理委员会"],
+      ["外部运力与监管", "货代依赖外部运力供应商，跨境业务同时面对海关、制裁与贸易监管关系。", "2025年报风险披露"],
+    ],
+    scenarios: [
+      ["修复", "Express TDI恢复增长、货代利润率企稳、ROIC维持13%以上。", "全球网络重新获得量价协同"],
+      ["基准", "Express保持利润核心，其他分部继续局部对冲，现金流温和恢复。", "集团回报维持高于管理门槛"],
+      ["承压", "贸易与关税冲击持续、货代周期走弱、IT或碳成本上升。", "利润和自由现金流承压，组合对冲不足"],
     ],
     fiveYear: [
       ["收入（百万欧元）", "81,747", "94,436", "81,758", "84,186", "82,855"],
@@ -311,90 +453,99 @@ export function CompanyProfile({ slug }: { slug: string }) {
         </div>
         <p className="profile-thesis">{profile.thesis}</p>
         <nav className="profile-jumps" aria-label="档案章节导航">
-          <a href="#identity">出生证明</a><a href="#ownership">所有权</a><a href="#trajectory">里程碑</a><a href="#capital">资本履历</a><a href="#management">管理层</a><a href="#businesses">商业分析</a>
+          <a href="#brief">执行摘要</a><a href="#identity">身份轨迹</a><a href="#businesses">业务结构</a><a href="#network">网络资产</a><a href="#operations">单位经济</a><a href="#technology">技术能力</a><a href="#financials">财务资本</a><a href="#competition">竞争位置</a><a href="#organization">组织关系</a><a href="#risks">风险情景</a><a href="#appendix">数据附录</a>
         </nav>
       </section>
 
+      <section className="profile-section profile-brief" id="brief" aria-labelledby="brief-title">
+        <div className="profile-section-title"><span>01 / EXECUTIVE BRIEF</span><h2 id="brief-title">执行摘要</h2></div>
+        <div className="brief-lead"><div><span>当前阶段</span><strong>{profile.stage}</strong></div><p><b>为什么值得研究</b>{profile.whyResearch}</p></div>
+        <div className="profile-metric-grid brief-metrics">{profile.metrics.slice(0, 5).map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
+        <div className="dual-evidence-grid">
+          <div><h3>三项核心优势</h3>{profile.strengths.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+          <div><h3>三项主要风险</h3>{profile.risks.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+        </div>
+        <div className="question-list compact-questions">{profile.questions.map((item, index) => <article key={item.question}><span className="question-number">Q{String(index + 1).padStart(2, "0")}</span><div><h3>{item.question}</h3><p>{item.answer}</p><small>证据：{item.evidence}</small></div></article>)}</div>
+      </section>
+
       <section className="profile-section profile-identity" id="identity" aria-labelledby="identity-title">
-        <div className="profile-section-title"><span>01 / 出生证明</span><h2 id="identity-title">这家公司从哪里来</h2></div>
-        <div className="identity-grid">
-          {profile.identity.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><p>{note}</p></article>)}
+        <div className="profile-section-title"><span>02 / IDENTITY & TRAJECTORY</span><h2 id="identity-title">公司身份与发展轨迹</h2></div>
+        <p className="module-intro">相当于公司的“出生与履历”：先区分业务起源、上市法律主体和控制权，再寻找真正改变业务边界的战略转折点。</p>
+        <div className="identity-grid">{profile.identity.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><p>{note}</p></article>)}</div>
+        <div className="ownership-layout module-subsection">
+          <div className="ownership-panel"><h3>股权结构与实际控制人</h3>{profile.ownership.map((item) => <article key={item.holder}><div><strong>{item.holder}</strong><b>{item.stake}</b></div><p>{item.control}</p></article>)}</div>
+          <div className="ownership-panel"><h3>上市地点与股票代码</h3>{profile.listings.map((item) => <article key={item.code}><div><strong>{item.market}</strong><b>{item.code}</b></div><p><time>{item.date}</time>{item.note}</p></article>)}</div>
         </div>
-      </section>
-
-      <section className="profile-section profile-ownership" id="ownership" aria-labelledby="ownership-title">
-        <div className="profile-section-title"><span>02 / 所有权与上市</span><h2 id="ownership-title">谁拥有，谁控制</h2></div>
-        <div className="ownership-layout">
-          <div className="ownership-panel"><h3>股权与控制权</h3>{profile.ownership.map((item) => <article key={item.holder}><div><strong>{item.holder}</strong><b>{item.stake}</b></div><p>{item.control}</p></article>)}</div>
-          <div className="ownership-panel"><h3>资本市场履历</h3>{profile.listings.map((item) => <article key={item.code}><div><strong>{item.market}</strong><b>{item.code}</b></div><p><time>{item.date}</time>{item.note}</p></article>)}</div>
+        <div className="subsection-heading"><span>重要里程碑时间线</span><h3>不是年表，是转折点</h3></div>
+        <div className="timeline-list timeline-contained">{profile.timeline.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}</div>
+        <div className="identity-history-grid">
+          <div><h3>关键融资、并购与分拆</h3>{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div>
+          <div><h3>历年战略转型</h3>{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div>
         </div>
-      </section>
-
-      <section className="profile-section profile-trajectory" id="trajectory" aria-labelledby="trajectory-title">
-        <div className="profile-section-title"><span>03 / 重要里程碑</span><h2 id="trajectory-title">不是年表，是转折点</h2></div>
-        <div className="timeline-list">
-          {profile.timeline.map((item) => <article key={item.year}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}
-        </div>
-      </section>
-
-      <section className="profile-section profile-capital" id="capital" aria-labelledby="capital-title">
-        <div className="profile-section-title"><span>04 / 资本与战略</span><h2 id="capital-title">边界如何被重新画过</h2></div>
-        <div className="capital-layout">
-          <div><h3>融资、并购与分拆</h3><div className="capital-list">{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
-          <div><h3>战略转型阶段</h3><div className="capital-list">{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
-        </div>
-      </section>
-
-      <section className="profile-section profile-management" id="management" aria-labelledby="management-title">
-        <div className="profile-section-title"><span>05 / 当前管理层</span><h2 id="management-title">谁在做关键决策</h2></div>
-        <div className="management-grid">{profile.management.map((item) => <article key={item.name}><span>{item.role}</span><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
-        <p className="as-of-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
       </section>
 
       <section className="profile-section" id="businesses" aria-labelledby="businesses-title">
-        <div className="profile-section-title"><span>06 / 业务组合</span><h2 id="businesses-title">收入、利润与网络角色</h2></div>
+        <div className="profile-section-title"><span>03 / BUSINESS PORTFOLIO</span><h2 id="businesses-title">业务版图与收入结构</h2></div>
+        <p className="module-intro">回答它究竟靠什么赚钱，并把收入规模、利润贡献、网络角色和会计边界分开。</p>
         <div className="business-table" role="table" aria-label={`${profile.name}业务组合`}>
           <div className="business-head" role="row"><span>业务</span><span>组合角色</span><span>2025经济信号</span></div>
           {profile.businesses.map((item) => <div className="business-row" role="row" key={item.name}><strong>{item.name}</strong><span>{item.role}</span><p>{item.signal}</p></div>)}
         </div>
       </section>
 
+      <section className="profile-section profile-network" id="network" aria-labelledby="network-title">
+        <div className="profile-section-title"><span>04 / NETWORK & ASSETS</span><h2 id="network-title">物流网络与核心资产</h2></div>
+        <p className="module-intro">资产多不等于网络强。本模块同时看覆盖、控制边界、利用率和当前无法确认的数据。</p>
+        <div className="evidence-card-grid">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><span>NETWORK</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+      </section>
+
+      <section className="profile-section profile-operations" id="operations" aria-labelledby="operations-title">
+        <div className="profile-section-title"><span>05 / UNIT ECONOMICS</span><h2 id="operations-title">运营能力与单位经济模型</h2></div>
+        <p className="module-intro">把规模、单票收入、单票成本、利润和投入放在同一条链上，判断优势来自密度、资产、价格还是管理效率。</p>
+        <div className="evidence-card-grid">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><span>OPERATIONS</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+      </section>
+
+      <section className="profile-section profile-technology" id="technology" aria-labelledby="technology-title">
+        <div className="profile-section-title"><span>06 / TECHNOLOGY</span><h2 id="technology-title">技术与供应链能力</h2></div>
+        <p className="module-intro">不写“重视数字化”，只记录已部署能力、经营信号和仍缺少的量化证据。</p>
+        <div className="evidence-card-grid">{profile.technology.map(([title, detail, evidence]) => <article key={title}><span>MATURITY</span><h3>{title}</h3><p>{detail}</p><small>{evidence}</small></article>)}</div>
+      </section>
+
       <section className="profile-section profile-financials" id="financials" aria-labelledby="financials-title">
-        <div className="profile-section-title"><span>07 / 五年读数</span><h2 id="financials-title">看趋势，不只看一年</h2></div>
+        <div className="profile-section-title"><span>07 / FINANCIAL QUALITY</span><h2 id="financials-title">财务质量与资本配置</h2></div>
+        <p className="module-intro">至少看五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报。</p>
         <div className="table-scroll"><table className="five-year-table"><thead><tr><th>指标</th>{["2021", "2022", "2023", "2024", "2025"].map((year) => <th key={year}>{year}</th>)}</tr></thead><tbody>
           {profile.fiveYear.map(([label, ...values]) => <tr key={label}><th>{label}</th>{values.map((value, index) => <td key={`${label}-${index}`}>{value}</td>)}</tr>)}
         </tbody></table></div>
         <p className="table-note">数字按档案统一展示单位整理；研究计算与代理值不等同于公司法定披露指标，具体口径见下方证据边界。</p>
+        <div className="profile-metric-grid module-subsection">{profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
       </section>
 
-      <section className="profile-section profile-metrics" aria-labelledby="metrics-title">
-        <div className="profile-section-title"><span>08 / 指标卡</span><h2 id="metrics-title">2025 核心读数</h2></div>
-        <div className="profile-metric-grid">
-          {profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}
-        </div>
+      <section className="profile-section profile-competition" id="competition" aria-labelledby="competition-title">
+        <div className="profile-section-title"><span>08 / COMPETITION</span><h2 id="competition-title">竞争格局与行业位置</h2></div>
+        <p className="module-intro">不是列竞争对手，而是说明在哪些可比口径上更强、差异来自哪里，以及哪里不能比较。</p>
+        <div className="evidence-card-grid">{profile.competition.map(([title, detail, evidence]) => <article key={title}><span>POSITION</span><h3>{title}</h3><p>{detail}</p><small>{evidence}</small></article>)}</div>
       </section>
 
-      <section className="profile-section" id="questions" aria-labelledby="questions-title">
-        <div className="profile-section-title"><span>09 / 直接回答</span><h2 id="questions-title">核心商业问题</h2></div>
-        <div className="question-list">
-          {profile.questions.map((item, index) => (
-            <article key={item.question}>
-              <span className="question-number">{String(index + 1).padStart(2, "0")}</span>
-              <div><h3>{item.question}</h3><p>{item.answer}</p><small>证据：{item.evidence}</small></div>
-            </article>
-          ))}
-        </div>
+      <section className="profile-section profile-management" id="organization" aria-labelledby="organization-title">
+        <div className="profile-section-title"><span>09 / ORGANIZATION</span><h2 id="organization-title">组织、管理层与关键关系</h2></div>
+        <div className="management-grid">{profile.management.map((item) => <article key={item.name}><span>{item.role}</span><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
+        <div className="evidence-card-grid module-subsection">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><span>RELATIONSHIP</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+        <p className="as-of-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
       </section>
 
-      <section className="profile-section profile-watch" aria-labelledby="watch-title">
-        <div className="profile-section-title"><span>10 / 后续跟踪</span><h2 id="watch-title">未来应看什么</h2></div>
+      <section className="profile-section profile-watch" id="risks" aria-labelledby="risks-title">
+        <div className="profile-section-title"><span>10 / RISKS & SCENARIOS</span><h2 id="risks-title">风险、争议与未来情景</h2></div>
+        <div className="scenario-grid">{profile.scenarios.map(([title, trigger, result]) => <article key={title}><span>{title}</span><p>{trigger}</p><strong>{result}</strong></article>)}</div>
+        <div className="subsection-heading"><span>未来 12—36 个月</span><h3>最值得跟踪的信号</h3></div>
         <ol>{profile.watchlist.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</li>)}</ol>
       </section>
 
-      <section className="profile-boundary">
-        <span>证据边界</span><p>{profile.boundary}</p>
-        <div className="source-links"><strong>公司身份与履历来源</strong>{profile.sources.map((source) => <a href={source.href} target="_blank" rel="noreferrer" key={source.href}>{source.label} ↗</a>)}</div>
-        <footer><i />身份履历：官方一手资料核验 · 经营研究：{profile.closure}</footer>
+      <section className="profile-boundary" id="appendix" aria-labelledby="appendix-title">
+        <span>APPENDIX / 数据、来源与更新记录</span><h2 id="appendix-title">数据附录与证据边界</h2><p>{profile.boundary}</p>
+        <div className="appendix-facts"><div><span>档案编号</span><strong>{profile.code}</strong></div><div><span>版本日期</span><strong>2026-08-21</strong></div><div><span>发布状态</span><strong>独立复核通过</strong></div><div><span>发布闭包</span><strong>{profile.closure}</strong></div></div>
+        <div className="source-links"><strong>原始来源入口</strong>{profile.sources.map((source) => <a href={source.href} target="_blank" rel="noreferrer" key={source.href}>{source.label} ↗</a>)}</div>
+        <footer><i />已核实事实与公司自述分开；没有足够证据的字段明确保留为信息缺口</footer>
       </section>
 
       <footer className="profile-footer"><a href="/">查看其他公司</a><a href="/#comparison">进入横向比较 →</a></footer>

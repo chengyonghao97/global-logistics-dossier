@@ -65,6 +65,9 @@ export default function Home() {
                 <div><p>{company.market}</p><h3>{company.name}</h3><span>{company.englishName}</span></div>
               </div>
               <div className="model-label">{company.model}</div>
+              <a className="read-button card-primary-action" href={`/companies/${company.id}`} aria-label={`阅读${company.name}完整公司档案`}>
+                阅读完整公司档案 <span aria-hidden="true">→</span>
+              </a>
               <p className="thesis">{company.thesis}</p>
               <dl className="archive-meta">
                 <div><dt>成立／源流</dt><dd>{company.founded}</dd></div>
@@ -73,9 +76,6 @@ export default function Home() {
                 <div><dt>上市地点与代码</dt><dd>{company.listing}</dd></div>
               </dl>
               <div className="card-tags" aria-label="核心标签">{company.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <a className="read-button" href={`/companies/${company.id}`}>
-                打开出生与履历档案 <span aria-hidden="true">→</span>
-              </a>
               <footer><span className="pulse" />最新更新 {company.updated} · 中文档案</footer>
             </article>
           ))}

@@ -44,7 +44,7 @@ main { min-height: 100vh; overflow: hidden; }
 .section-heading h2 { margin: 10px 0 0; font-family: Georgia,"Songti SC",serif; font-size: clamp(36px,4vw,62px); font-weight: 500; letter-spacing: -.045em; line-height: 1; }
 .section-heading > p { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; }
 .company-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.company-card { min-height: 720px; padding: 22px 22px 18px; display: flex; flex-direction: column; background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 10px 36px rgba(24,33,29,.04); transition: transform .25s ease, box-shadow .25s ease; position: relative; overflow: hidden; }
+.company-card { min-height: 680px; padding: 22px 22px 18px; display: flex; flex-direction: column; background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 10px 36px rgba(24,33,29,.04); transition: transform .25s ease, box-shadow .25s ease; position: relative; overflow: hidden; }
 .company-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--card-accent); }
 .company-card:hover { transform: translateY(-5px); box-shadow: 0 20px 52px rgba(24,33,29,.10); }
 .company-card.sf { --card-accent: #d55342; --card-soft: #f0d2cc; }
@@ -81,6 +81,7 @@ main { min-height: 100vh; overflow: hidden; }
 .read-button { margin-top: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; background: var(--card-accent); color: #fff; border-radius: 3px; font-size: 12px; font-weight: 800; transition: filter .2s ease, transform .2s ease; }
 .company-card.dhl .read-button { color: var(--ink); }
 .read-button:hover, .read-button:focus-visible { filter: brightness(.92); transform: translateX(2px); }
+.card-primary-action { margin-top: 16px; min-height: 46px; box-shadow: 0 8px 20px color-mix(in srgb, var(--card-accent) 22%, transparent); }
 .company-card footer { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 8px; font-size: 9px; color: var(--muted); letter-spacing: .04em; }
 .pulse { width: 6px; height: 6px; background: var(--card-accent); border-radius: 50%; }
 
@@ -191,6 +192,48 @@ main { min-height: 100vh; overflow: hidden; }
 .profile-metric-grid span { color: var(--muted); font-size: 11px; }
 .profile-metric-grid strong { margin: auto 0 8px; font-family: Georgia,"Songti SC",serif; font-size: clamp(26px,3vw,44px); font-weight: 500; letter-spacing: -.04em; }
 .profile-metric-grid small { color: var(--muted); font-size: 10px; }
+.module-intro { max-width: 860px; margin: -18px 0 38px 28%; color: var(--muted); font-family: Georgia,"Songti SC",serif; font-size: 16px; line-height: 1.75; }
+.module-subsection { margin-top: 42px; }
+.brief-lead { margin-left: 28%; display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; padding: 26px 0 34px; border-top: 1px solid var(--line); }
+.brief-lead > div, .brief-lead > p { margin: 0; padding-right: 24px; }
+.brief-lead span, .brief-lead b { display: block; margin-bottom: 10px; color: var(--profile-accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.brief-lead strong { font-family: Georgia,"Songti SC",serif; font-size: 24px; line-height: 1.5; }
+.brief-lead p { border-left: 1px solid var(--line); padding-left: 28px; font-size: 14px; line-height: 1.8; }
+.brief-metrics { grid-template-columns: repeat(5,1fr); }
+.brief-metrics > div { min-height: 150px; }
+.brief-metrics strong { font-size: clamp(22px,2.4vw,36px); }
+.dual-evidence-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dual-evidence-grid > div { border-top: 4px solid var(--profile-accent); background: rgba(255,255,255,.35); }
+.dual-evidence-grid > div > h3 { margin: 0; padding: 18px 20px; border-bottom: 1px solid var(--line); font-family: Georgia,"Songti SC",serif; font-size: 21px; }
+.dual-evidence-grid article { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.dual-evidence-grid article strong { font-size: 14px; }
+.dual-evidence-grid article p { margin: 8px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.dual-evidence-grid article small { color: var(--profile-accent); font-size: 9px; }
+.compact-questions { margin-top: 42px; }
+.compact-questions article { padding: 22px 0; }
+.subsection-heading { margin: 54px 0 24px 28%; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 13px; }
+.subsection-heading span { color: var(--profile-accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.subsection-heading h3 { margin: 0; font-family: Georgia,"Songti SC",serif; font-size: 24px; }
+.timeline-contained { margin-left: 28%; }
+.identity-history-grid { margin: 46px 0 0 28%; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.identity-history-grid > div { border-top: 3px solid var(--profile-accent); }
+.identity-history-grid > div > h3 { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .08em; }
+.identity-history-grid article { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.identity-history-grid time { color: var(--profile-accent); font-family: Georgia,serif; font-size: 12px; }
+.identity-history-grid strong { font-family: Georgia,"Songti SC",serif; font-size: 17px; }
+.identity-history-grid p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.evidence-card-grid { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.evidence-card-grid article { min-height: 230px; padding: 22px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.18); }
+.evidence-card-grid article > span { color: var(--profile-accent); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.evidence-card-grid h3 { margin: 44px 0 10px; font-family: Georgia,"Songti SC",serif; font-size: 23px; }
+.evidence-card-grid p { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.evidence-card-grid small { margin-top: auto; color: var(--profile-accent); font-size: 9px; line-height: 1.5; }
+.profile-network, .profile-technology, .profile-competition { background: rgba(255,255,255,.25); }
+.scenario-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.scenario-grid article { min-height: 220px; padding: 24px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.scenario-grid span { color: var(--profile-accent); font-family: Georgia,"Songti SC",serif; font-size: 28px; }
+.scenario-grid p { margin: 32px 0 18px; font-size: 13px; line-height: 1.75; }
+.scenario-grid strong { margin-top: auto; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .question-list { border-top: 1px solid var(--line); }
 .question-list article { padding: 30px 0; display: grid; grid-template-columns: 28% 1fr; border-bottom: 1px solid var(--line); }
 .question-number { font-family: Georgia,serif; font-size: 20px; color: var(--profile-accent); }
@@ -203,7 +246,12 @@ main { min-height: 100vh; overflow: hidden; }
 .profile-watch li b { color: var(--profile-accent); font-family: Georgia,serif; font-size: 13px; }
 .profile-boundary { padding: 70px 4.5vw; background: var(--ink); color: var(--paper); }
 .profile-boundary > span { color: var(--acid); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.profile-boundary > h2 { margin: 18px 0 0; font-family: Georgia,"Songti SC",serif; font-size: clamp(34px,4vw,58px); font-weight: 500; }
 .profile-boundary > p { max-width: 980px; margin: 24px 0 42px; font-family: Georgia,"Songti SC",serif; font-size: 21px; line-height: 1.7; }
+.appendix-facts { margin-bottom: 36px; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,.2); border-left: 1px solid rgba(255,255,255,.2); }
+.appendix-facts > div { min-height: 110px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); }
+.appendix-facts span { color: #aeb7b2; font-size: 9px; letter-spacing: .1em; }
+.appendix-facts strong { font-family: Georgia,"Songti SC",serif; font-size: 16px; }
 .profile-boundary footer { display: flex; align-items: center; gap: 10px; color: #aeb7b2; font-size: 11px; }
 .profile-boundary i { width: 8px; height: 8px; background: #52a56f; border-radius: 50%; }
 .source-links { margin: 0 0 34px; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 9px; border-top: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
@@ -221,6 +269,8 @@ main { min-height: 100vh; overflow: hidden; }
   .thesis { min-height: auto; }
   .method-steps { grid-template-columns: repeat(2,1fr); }
   .profile-metric-grid { grid-template-columns: repeat(2,1fr); }
+  .brief-metrics { grid-template-columns: repeat(3,1fr); }
+  .evidence-card-grid { grid-template-columns: repeat(2,1fr); }
   .identity-grid { grid-template-columns: repeat(2,1fr); }
   .management-grid { grid-template-columns: repeat(2,1fr); }
 }
@@ -249,6 +299,11 @@ main { min-height: 100vh; overflow: hidden; }
   .profile-title-row h1 { font-size: 58px; }
   .profile-seal { width: 82px; height: 82px; }
   .profile-section-title, .question-list article { grid-template-columns: 1fr; gap: 16px; }
+  .module-intro, .brief-lead, .subsection-heading, .timeline-contained, .identity-history-grid { margin-left: 0; }
+  .brief-lead, .dual-evidence-grid, .identity-history-grid { grid-template-columns: 1fr; }
+  .brief-lead > p { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .brief-metrics, .evidence-card-grid, .scenario-grid, .appendix-facts { grid-template-columns: 1fr; }
+  .evidence-card-grid article { min-height: 190px; }
   .profile-jumps { gap: 7px; }
   .identity-grid { grid-template-columns: 1fr; }
   .ownership-layout, .capital-layout { grid-template-columns: 1fr; }
