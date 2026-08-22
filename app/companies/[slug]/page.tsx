@@ -454,7 +454,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
         </div>
         <p className="profile-thesis">{profile.thesis}</p>
         <nav className="profile-jumps" aria-label="档案章节导航">
-          <a href="#brief">核心判断</a><a href="#identity">身份与轨迹</a><a href="#engine">经营引擎</a><a href="#returns">回报与竞争</a><a href="#outlook">组织与未来</a><a href="#appendix">证据附录</a>
+          <a href="#brief">核心判断</a><a href="#identity">公司与控制</a><a href="#business">业务与网络</a><a href="#operations">运营效率</a><a href="#finance">财务与资本</a><a href="#competition">竞争壁垒</a><a href="#risks">风险与未来</a>
         </nav>
       </section>
 
@@ -477,48 +477,56 @@ export function CompanyProfile({ slug }: { slug: string }) {
           <div><h3>股权结构与实际控制人</h3>{profile.ownership.map((item) => <article key={item.holder}><strong>{item.holder}</strong><b>{item.stake}</b><p>{item.control}</p></article>)}</div>
           <div><h3>上市地点与股票代码</h3>{profile.listings.map((item) => <article key={item.code}><strong>{item.market}</strong><b>{item.code}</b><p><time>{item.date}</time>{item.note}</p></article>)}</div>
         </div>
+        <div className="editorial-subhead"><span>02.1 / GOVERNANCE</span><h3>组织、管理层与关键关系</h3></div>
+        <div className="management-list">{profile.management.map((item) => <article key={item.name}><div><span>{item.role}</span><h4>{item.name}</h4></div><p>{item.note}</p></article>)}</div>
+        <div className="inline-notes relationship-notes">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+        <p className="as-of-note governance-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
         <div className="editorial-subhead"><span>重要里程碑时间线</span><h3>不是年表，是转折点</h3></div>
         <div className="editorial-timeline">{profile.timeline.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}</div>
       </section>
 
-      <section className="profile-section reading-section" id="engine" aria-labelledby="engine-title">
-        <div className="profile-section-title"><span>03 / OPERATING ENGINE</span><h2 id="engine-title">业务、网络与单位经济</h2></div>
-        <div className="chapter-intro"><strong>物流公司的业务列表不是答案，网络如何把货量转化为收入和利润才是。</strong><p>本章把业务版图与收入结构、物流网络与核心资产、运营能力与单位经济模型放在同一条因果链上。</p></div>
+      <section className="profile-section reading-section" id="business" aria-labelledby="business-title">
+        <div className="profile-section-title"><span>03 / BUSINESS & NETWORK</span><h2 id="business-title">业务与网络</h2></div>
+        <div className="chapter-intro"><strong>业务列表不是答案，网络如何承接产品和货量才是。</strong><p>先拆分收入和利润来源，再观察航空、干线、中转、仓储与末端分别由谁控制，以及网络覆盖能否形成稳定的服务差异。</p></div>
         <div className="editorial-subhead"><span>03.1 / BUSINESS PORTFOLIO</span><h3>业务版图与收入结构</h3></div>
         <div className="business-table" role="table" aria-label={`${profile.name}业务组合`}>
           <div className="business-head" role="row"><span>业务</span><span>组合角色</span><span>2025经济信号</span></div>
           {profile.businesses.map((item) => <div className="business-row" role="row" key={item.name}><strong>{item.name}</strong><span>{item.role}</span><p>{item.signal}</p></div>)}
         </div>
-        <div className="research-columns">
-          <div><div className="editorial-subhead compact"><span>03.2 / NETWORK</span><h3>物流网络与核心资产</h3></div><p className="section-argument">资产多不等于网络强。下面同时看覆盖、控制边界、利用率与仍然缺失的数据。</p><div className="research-note-list">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
-          <div><div className="editorial-subhead compact"><span>03.3 / UNIT ECONOMICS</span><h3>运营能力与单位经济模型</h3></div><p className="section-argument">规模、单价、单位成本、利润和投入必须放在同一条链上观察。</p><div className="research-note-list">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
-        </div>
-        <div className="editorial-subhead"><span>03.4 / TECHNOLOGY</span><h3>技术与供应链能力</h3></div>
-        <div className="inline-notes">{profile.technology.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>{evidence}</small></article>)}</div>
+        <div className="editorial-subhead"><span>03.2 / NETWORK & ASSETS</span><h3>物流网络与核心资产</h3></div>
+        <p className="section-argument wide">资产多不等于网络强。这里同时看覆盖、控制边界、利用率以及当前仍无法确认的数据。</p>
+        <div className="research-note-list full-width-notes">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
       </section>
 
-      <section className="profile-section reading-section profile-financials" id="returns" aria-labelledby="returns-title">
-        <div className="profile-section-title"><span>04 / RETURNS & POSITION</span><h2 id="returns-title">财务质量、资本配置与竞争位置</h2></div>
-        <div className="chapter-intro"><strong>增长只有转化为现金和资本回报，才构成经营质量。</strong><p>至少观察五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报；同行对照只使用可比口径。</p></div>
+      <section className="profile-section reading-section profile-operations" id="operations" aria-labelledby="operations-title">
+        <div className="profile-section-title"><span>04 / OPERATING EFFICIENCY</span><h2 id="operations-title">运营效率与单位经济</h2></div>
+        <div className="chapter-intro"><strong>规模必须落到单价、单位成本和网络利用率，才有经营意义。</strong><p>把件量、收入、成本、利润和投入放在同一条链上，并把技术部署转化为可验证的效率信号，而不是泛泛讨论数字化。</p></div>
+        <div className="research-columns operations-columns">
+          <div><div className="editorial-subhead compact"><span>04.1 / UNIT ECONOMICS</span><h3>运营能力与单位经济模型</h3></div><div className="research-note-list">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
+          <div><div className="editorial-subhead compact"><span>04.2 / TECHNOLOGY</span><h3>技术与供应链能力</h3></div><div className="research-note-list">{profile.technology.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div></div>
+        </div>
+      </section>
+
+      <section className="profile-section reading-section profile-financials" id="finance" aria-labelledby="finance-title">
+        <div className="profile-section-title"><span>05 / FINANCE & CAPITAL</span><h2 id="finance-title">财务质量与资本配置</h2></div>
+        <div className="chapter-intro"><strong>增长只有转化为现金和资本回报，才构成经营质量。</strong><p>至少观察五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报；并购、融资和分拆则用来解释资本如何改变业务边界。</p></div>
         <div className="table-scroll"><table className="five-year-table"><thead><tr><th>指标</th>{["2021", "2022", "2023", "2024", "2025"].map((year) => <th key={year}>{year}</th>)}</tr></thead><tbody>
           {profile.fiveYear.map(([label, ...values]) => <tr key={label}><th>{label}</th>{values.map((value, index) => <td key={`${label}-${index}`}>{value}</td>)}</tr>)}
         </tbody></table></div>
         <p className="table-note">数字按档案统一展示单位整理；研究计算与代理值不等同于公司法定披露指标，具体口径见下方证据边界。</p>
         <div className="key-figure-strip secondary">{profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
-        <div className="editorial-subhead"><span>04.2 / COMPETITION</span><h3>竞争格局与行业位置</h3></div>
-        <p className="section-argument wide">这里不是罗列竞争对手，而是说明在哪些口径上可以比较、差异来自哪里，以及什么结论不能推出。</p>
-        <div className="comparison-notes">{profile.competition.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div>
         <div className="capital-history"><div><h3>关键融资、并购与分拆</h3>{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div><div><h3>历年战略转型</h3>{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
       </section>
 
-      <section className="profile-section reading-section profile-watch" id="outlook" aria-labelledby="outlook-title">
-        <div className="profile-section-title"><span>05 / PEOPLE, RISKS & OUTLOOK</span><h2 id="outlook-title">组织、风险与未来验证</h2></div>
-        <div className="chapter-intro"><strong>物流网络最终由组织配置资源，也由组织承担周期和资本风险。</strong><p>这里记录当前管理结构、关键关系、三种未来情景，以及未来 12—36 个月真正需要跟踪的信号。</p></div>
-        <div className="editorial-subhead"><span>05.1 / ORGANIZATION</span><h3>组织、管理层与关键关系</h3></div>
-        <div className="management-list">{profile.management.map((item) => <article key={item.name}><div><span>{item.role}</span><h4>{item.name}</h4></div><p>{item.note}</p></article>)}</div>
-        <div className="inline-notes relationship-notes">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
-        <p className="as-of-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
-        <div className="editorial-subhead"><span>05.2 / RISKS & SCENARIOS</span><h3>风险、争议与未来情景</h3></div>
+      <section className="profile-section reading-section profile-competition" id="competition" aria-labelledby="competition-title">
+        <div className="profile-section-title"><span>06 / COMPETITION & MOAT</span><h2 id="competition-title">竞争位置与核心壁垒</h2></div>
+        <div className="chapter-intro"><strong>竞争分析不是列同行，而是寻找差异能够持续的原因。</strong><p>只在可比口径上讨论规模、服务、效率和资本差异，并明确哪些指标不能跨越公司、伙伴或分部边界直接排名。</p></div>
+        <div className="comparison-notes">{profile.competition.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div>
+      </section>
+
+      <section className="profile-section reading-section profile-watch" id="risks" aria-labelledby="risks-title">
+        <div className="profile-section-title"><span>07 / RISKS & OUTLOOK</span><h2 id="risks-title">风险、争议与未来验证</h2></div>
+        <div className="chapter-intro"><strong>真正有用的风险不是免责声明，而是可以持续验证的触发条件。</strong><p>本章把监管、经营和资本风险压缩成三种情景，并列出未来 12—36 个月最值得跟踪的信号。</p></div>
         <div className="scenario-grid">{profile.scenarios.map(([title, trigger, result]) => <article key={title}><span>{title}</span><p>{trigger}</p><strong>{result}</strong></article>)}</div>
         <div className="editorial-subhead"><span>未来 12—36 个月</span><h3>最值得跟踪的信号</h3></div>
         <ol className="watch-list">{profile.watchlist.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</li>)}</ol>

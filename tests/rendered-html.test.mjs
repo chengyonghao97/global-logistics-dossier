@@ -55,13 +55,16 @@ for (const [slug, name, marker] of [
     assert.match(html, /物流网络与核心资产/);
     assert.match(html, /运营能力与单位经济模型/);
     assert.match(html, /技术与供应链能力/);
-    assert.match(html, /财务质量、资本配置与竞争位置/);
-    assert.match(html, /竞争格局与行业位置/);
+    assert.match(html, /财务质量与资本配置/);
+    assert.match(html, /竞争位置与核心壁垒/);
     assert.match(html, /组织、管理层与关键关系/);
-    assert.match(html, /风险、争议与未来情景/);
+    assert.match(html, /风险、争议与未来验证/);
     assert.match(html, /数据、来源与更新记录/);
     assert.match(html, new RegExp(marker));
     assert.match(html, /返回公司索引/);
+    for (const moduleLabel of ["核心判断", "公司与控制", "业务与网络", "运营效率", "财务与资本", "竞争壁垒", "风险与未来"]) {
+      assert.match(html, new RegExp(moduleLabel));
+    }
     assert.doesNotMatch(html, /property="og:image"|name="twitter:image"/);
   });
 }

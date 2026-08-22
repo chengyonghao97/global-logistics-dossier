@@ -125,9 +125,9 @@ main { min-height: 100vh; overflow: hidden; }
 .profile-page.dhl .profile-seal { color: var(--ink); }
 .profile-seal b { font-family: Georgia,"Songti SC",serif; font-size: 22px; }
 .profile-thesis { max-width: 900px; margin: 54px 0 34px; font-family: Georgia,"Songti SC",serif; font-size: clamp(20px,2vw,30px); line-height: 1.6; }
-.profile-jumps { display: flex; flex-wrap: wrap; gap: 10px; }
-.profile-jumps a { padding: 9px 12px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.34); font-size: 11px; font-weight: 800; transition: background .2s ease, color .2s ease; }
-.profile-jumps a:hover, .profile-jumps a:focus-visible { background: var(--ink); color: var(--paper); }
+.profile-jumps { display: flex; flex-wrap: wrap; gap: 12px; }
+.profile-jumps a { min-height: 46px; padding: 12px 20px; display: inline-flex; align-items: center; border: 1px solid rgba(24,33,29,.22); border-radius: 99px; background: rgba(255,255,255,.52); box-shadow: 0 5px 16px rgba(24,33,29,.035); font-size: 13px; line-height: 1; font-weight: 800; transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.profile-jumps a:hover, .profile-jumps a:focus-visible { background: var(--ink); color: var(--paper); transform: translateY(-2px); box-shadow: 0 9px 22px rgba(24,33,29,.13); }
 .profile-section { padding: 80px 4.5vw; border-bottom: 1px solid var(--line); }
 .profile-section-title { display: grid; grid-template-columns: 28% 1fr; align-items: baseline; margin-bottom: 42px; }
 .profile-section-title > span { color: var(--profile-accent); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
@@ -428,6 +428,9 @@ main { min-height: 100vh; overflow: hidden; }
 .research-note-list h4 { margin: 0 0 8px; font: 600 19px/1.4 Georgia,"Songti SC",serif; }
 .research-note-list p { margin: 0 0 11px; font-size: 12px; line-height: 1.8; }
 .research-note-list small { color: var(--profile-accent); font-size: 8px; }
+.full-width-notes { margin-left: 28%; display: grid; grid-template-columns: 1fr 1fr; border-left: 1px solid var(--line); }
+.full-width-notes article { padding: 22px; border-right: 1px solid var(--line); }
+.operations-columns { align-items: start; }
 .inline-notes { margin-left: 28%; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); }
 .inline-notes article { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
 .inline-notes article + article { padding-left: 24px; }
@@ -483,7 +486,7 @@ main { min-height: 100vh; overflow: hidden; }
   .profile-nav-actions { gap: 8px; }
   .profile-nav-actions .back-link { display: none; }
   .reading-section { padding-top: 72px; padding-bottom: 78px; }
-  .reading-lede, .key-figure-strip, .verdict-grid, .research-questions, .chapter-intro, .identity-ledger, .text-panels, .editorial-subhead, .editorial-timeline, .reading-section .business-table, .research-columns, .inline-notes, .section-argument.wide, .comparison-notes, .capital-history, .management-list, .reading-section .as-of-note, .reading-section .scenario-grid, .watch-list { margin-left: 0; }
+  .reading-lede, .key-figure-strip, .verdict-grid, .research-questions, .chapter-intro, .identity-ledger, .text-panels, .editorial-subhead, .editorial-timeline, .reading-section .business-table, .research-columns, .inline-notes, .section-argument.wide, .comparison-notes, .capital-history, .management-list, .reading-section .as-of-note, .reading-section .scenario-grid, .watch-list, .full-width-notes { margin-left: 0; }
   .reading-lede, .chapter-intro, .verdict-grid, .text-panels, .research-columns, .capital-history { grid-template-columns: 1fr; }
   .reading-lede p + p, .chapter-intro p { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .key-figure-strip, .key-figure-strip.secondary, .inline-notes, .comparison-notes { grid-template-columns: 1fr; }
@@ -494,4 +497,7 @@ main { min-height: 100vh; overflow: hidden; }
   .editorial-timeline article { grid-template-columns: 70px 1fr; gap: 14px; }
   .inline-notes article, .inline-notes article + article, .comparison-notes article, .comparison-notes article + article { padding: 20px 0; border-right: 0; }
   .management-list article { grid-template-columns: 1fr; gap: 10px; }
+  .full-width-notes { grid-template-columns: 1fr; }
+  .profile-jumps { gap: 9px; }
+  .profile-jumps a { min-height: 42px; padding: 11px 15px; font-size: 12px; }
 }
