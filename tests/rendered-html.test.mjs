@@ -27,11 +27,13 @@ test("server-renders the verified logistics archive homepage", async () => {
   assert.match(html, /顺丰控股/);
   assert.match(html, /中通快递/);
   assert.match(html, /DHL Group/);
-  assert.equal((html.match(/阅读完整公司档案/g) ?? []).length >= 3, true);
-  assert.match(html, /成立／源流/);
-  assert.match(html, /创始人/);
-  assert.match(html, /上市地点与代码/);
+  assert.match(html, /公司档案目录/);
+  assert.match(html, /搜索档案/);
+  assert.match(html, /网络模式/);
   assert.match(html, /href="\/companies\/sf-holding"/);
+  assert.match(html, /href="\/en\/companies\/sf-holding"/);
+  assert.equal((html.match(/完整档案/g) ?? []).length >= 3, true);
+  assert.equal((html.match(/Research summary/g) ?? []).length >= 3, true);
   assert.match(html, /每个判断，都能回到证据/);
   assert.match(html, /https?:\/\/[^"<]+\/og\.png/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Your site is taking shape/);
@@ -47,13 +49,13 @@ for (const [slug, name, marker] of [
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, new RegExp(name));
-    assert.match(html, /执行摘要/);
+    assert.match(html, /执行摘要与核心判断/);
     assert.match(html, /公司身份与发展轨迹/);
     assert.match(html, /业务版图与收入结构/);
     assert.match(html, /物流网络与核心资产/);
     assert.match(html, /运营能力与单位经济模型/);
     assert.match(html, /技术与供应链能力/);
-    assert.match(html, /财务质量与资本配置/);
+    assert.match(html, /财务质量、资本配置与竞争位置/);
     assert.match(html, /竞争格局与行业位置/);
     assert.match(html, /组织、管理层与关键关系/);
     assert.match(html, /风险、争议与未来情景/);
@@ -61,6 +63,26 @@ for (const [slug, name, marker] of [
     assert.match(html, new RegExp(marker));
     assert.match(html, /返回公司索引/);
     assert.doesNotMatch(html, /property="og:image"|name="twitter:image"/);
+  });
+}
+
+for (const [slug, name, marker] of [
+  ["sf-holding", "SF Holding", "Revenue per parcel"],
+  ["zto-express", "ZTO Express", "partner network"],
+  ["dhl-group", "DHL Group", "segment offset"],
+]) {
+  test(`renders a distinct English research summary: ${slug}`, async () => {
+    const response = await render(`/en/companies/${slug}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, new RegExp(name));
+    assert.match(html, /ENGLISH RESEARCH SUMMARY/);
+    assert.match(html, /Research view/);
+    assert.match(html, /Strengths and risks/);
+    assert.match(html, /What to watch/);
+    assert.match(html, /Summary, not mechanical translation/);
+    assert.match(html, new RegExp(marker, "i"));
+    assert.match(html, new RegExp(`href="/companies/${slug}"`));
   });
 }
 

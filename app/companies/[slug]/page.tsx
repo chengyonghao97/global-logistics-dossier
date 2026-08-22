@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-type Profile = {
+export type Profile = {
   name: string;
   englishName: string;
   code: string;
@@ -36,7 +37,7 @@ type Profile = {
   sources: Array<{ label: string; href: string }>;
 };
 
-const profiles: Record<string, Profile> = {
+export const profiles: Record<string, Profile> = {
   "sf-holding": {
     name: "顺丰控股", englishName: "SF Holding", code: "LOG-CN-EXP-001", market: "中国 · 综合物流", model: "端到端直营", accent: "sf",
     thesis: "顺丰已经具备综合物流公司的业务边界，但利润核心仍是以直营组织、时效网络和航空能力支撑的高端速运。当前最重要的矛盾，是业务量快速增长与票均收入下降并存，而供应链及国际业务尚未形成与收入规模相称的利润。",
@@ -441,104 +442,86 @@ export function CompanyProfile({ slug }: { slug: string }) {
   return (
     <main className={`profile-page ${profile.accent}`}>
       <header className="profile-nav">
-        <a className="brand" href="/" aria-label="返回全球物流公司档案索引"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>VERIFIED COMPANY RESEARCH</small></span></a>
-        <a className="back-link" href="/">← 返回公司索引</a>
+        <Link className="brand" href="/" aria-label="返回全球物流公司档案索引"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>VERIFIED COMPANY RESEARCH</small></span></Link>
+        <div className="profile-nav-actions"><Link href={`/en/companies/${slug}`}>EN · Summary</Link><Link className="back-link" href="/">← 返回公司索引</Link></div>
       </header>
 
       <section className="profile-hero">
-        <div className="profile-breadcrumb">档案索引 / {profile.code} / 正式发布</div>
+        <div className="profile-breadcrumb">档案索引 / {profile.code} / 中文完整档案</div>
         <div className="profile-title-row">
           <div><p>{profile.market}</p><h1>{profile.name}</h1><span>{profile.englishName} · {profile.model}</span></div>
           <div className="profile-seal">经营研究<br /><b>已复核</b></div>
         </div>
         <p className="profile-thesis">{profile.thesis}</p>
         <nav className="profile-jumps" aria-label="档案章节导航">
-          <a href="#brief">执行摘要</a><a href="#identity">身份轨迹</a><a href="#businesses">业务结构</a><a href="#network">网络资产</a><a href="#operations">单位经济</a><a href="#technology">技术能力</a><a href="#financials">财务资本</a><a href="#competition">竞争位置</a><a href="#organization">组织关系</a><a href="#risks">风险情景</a><a href="#appendix">数据附录</a>
+          <a href="#brief">核心判断</a><a href="#identity">身份与轨迹</a><a href="#engine">经营引擎</a><a href="#returns">回报与竞争</a><a href="#outlook">组织与未来</a><a href="#appendix">证据附录</a>
         </nav>
       </section>
 
-      <section className="profile-section profile-brief" id="brief" aria-labelledby="brief-title">
-        <div className="profile-section-title"><span>01 / EXECUTIVE BRIEF</span><h2 id="brief-title">执行摘要</h2></div>
-        <div className="brief-lead"><div><span>当前阶段</span><strong>{profile.stage}</strong></div><p><b>为什么值得研究</b>{profile.whyResearch}</p></div>
-        <div className="profile-metric-grid brief-metrics">{profile.metrics.slice(0, 5).map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
-        <div className="dual-evidence-grid">
+      <section className="profile-section reading-section profile-brief" id="brief" aria-labelledby="brief-title">
+        <div className="profile-section-title"><span>01 / INVESTMENT VIEW</span><h2 id="brief-title">执行摘要与核心判断</h2></div>
+        <div className="reading-lede"><p><b>当前阶段</b>{profile.stage}。</p><p><b>为什么值得研究</b>{profile.whyResearch}</p></div>
+        <div className="key-figure-strip">{profile.metrics.slice(0, 5).map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
+        <div className="verdict-grid">
           <div><h3>三项核心优势</h3>{profile.strengths.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
           <div><h3>三项主要风险</h3>{profile.risks.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
         </div>
-        <div className="question-list compact-questions">{profile.questions.map((item, index) => <article key={item.question}><span className="question-number">Q{String(index + 1).padStart(2, "0")}</span><div><h3>{item.question}</h3><p>{item.answer}</p><small>证据：{item.evidence}</small></div></article>)}</div>
+        <div className="research-questions"><h3>四个问题，构成这份档案的主线</h3>{profile.questions.map((item, index) => <article key={item.question}><span>Q{String(index + 1).padStart(2, "0")}</span><div><h4>{item.question}</h4><p>{item.answer}</p><small>证据：{item.evidence}</small></div></article>)}</div>
       </section>
 
-      <section className="profile-section profile-identity" id="identity" aria-labelledby="identity-title">
-        <div className="profile-section-title"><span>02 / IDENTITY & TRAJECTORY</span><h2 id="identity-title">公司身份与发展轨迹</h2></div>
-        <p className="module-intro">相当于公司的“出生与履历”：先区分业务起源、上市法律主体和控制权，再寻找真正改变业务边界的战略转折点。</p>
-        <div className="identity-grid">{profile.identity.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><p>{note}</p></article>)}</div>
-        <div className="ownership-layout module-subsection">
-          <div className="ownership-panel"><h3>股权结构与实际控制人</h3>{profile.ownership.map((item) => <article key={item.holder}><div><strong>{item.holder}</strong><b>{item.stake}</b></div><p>{item.control}</p></article>)}</div>
-          <div className="ownership-panel"><h3>上市地点与股票代码</h3>{profile.listings.map((item) => <article key={item.code}><div><strong>{item.market}</strong><b>{item.code}</b></div><p><time>{item.date}</time>{item.note}</p></article>)}</div>
+      <section className="profile-section reading-section profile-identity" id="identity" aria-labelledby="identity-title">
+        <div className="profile-section-title"><span>02 / ORIGIN & CONTROL</span><h2 id="identity-title">公司身份与发展轨迹</h2></div>
+        <div className="chapter-intro"><strong>先回答它是谁，再回答它如何成为今天的公司。</strong><p>业务品牌、上市法律主体和控制权经常不是同一条历史线。本章把三者拆开，并只保留真正改变组织和业务边界的转折点。</p></div>
+        <div className="identity-ledger">{profile.identity.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><p>{note}</p></article>)}</div>
+        <div className="text-panels">
+          <div><h3>股权结构与实际控制人</h3>{profile.ownership.map((item) => <article key={item.holder}><strong>{item.holder}</strong><b>{item.stake}</b><p>{item.control}</p></article>)}</div>
+          <div><h3>上市地点与股票代码</h3>{profile.listings.map((item) => <article key={item.code}><strong>{item.market}</strong><b>{item.code}</b><p><time>{item.date}</time>{item.note}</p></article>)}</div>
         </div>
-        <div className="subsection-heading"><span>重要里程碑时间线</span><h3>不是年表，是转折点</h3></div>
-        <div className="timeline-list timeline-contained">{profile.timeline.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}</div>
-        <div className="identity-history-grid">
-          <div><h3>关键融资、并购与分拆</h3>{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div>
-          <div><h3>历年战略转型</h3>{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div>
-        </div>
+        <div className="editorial-subhead"><span>重要里程碑时间线</span><h3>不是年表，是转折点</h3></div>
+        <div className="editorial-timeline">{profile.timeline.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}</div>
       </section>
 
-      <section className="profile-section" id="businesses" aria-labelledby="businesses-title">
-        <div className="profile-section-title"><span>03 / BUSINESS PORTFOLIO</span><h2 id="businesses-title">业务版图与收入结构</h2></div>
-        <p className="module-intro">回答它究竟靠什么赚钱，并把收入规模、利润贡献、网络角色和会计边界分开。</p>
+      <section className="profile-section reading-section" id="engine" aria-labelledby="engine-title">
+        <div className="profile-section-title"><span>03 / OPERATING ENGINE</span><h2 id="engine-title">业务、网络与单位经济</h2></div>
+        <div className="chapter-intro"><strong>物流公司的业务列表不是答案，网络如何把货量转化为收入和利润才是。</strong><p>本章把业务版图与收入结构、物流网络与核心资产、运营能力与单位经济模型放在同一条因果链上。</p></div>
+        <div className="editorial-subhead"><span>03.1 / BUSINESS PORTFOLIO</span><h3>业务版图与收入结构</h3></div>
         <div className="business-table" role="table" aria-label={`${profile.name}业务组合`}>
           <div className="business-head" role="row"><span>业务</span><span>组合角色</span><span>2025经济信号</span></div>
           {profile.businesses.map((item) => <div className="business-row" role="row" key={item.name}><strong>{item.name}</strong><span>{item.role}</span><p>{item.signal}</p></div>)}
         </div>
+        <div className="research-columns">
+          <div><div className="editorial-subhead compact"><span>03.2 / NETWORK</span><h3>物流网络与核心资产</h3></div><p className="section-argument">资产多不等于网络强。下面同时看覆盖、控制边界、利用率与仍然缺失的数据。</p><div className="research-note-list">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
+          <div><div className="editorial-subhead compact"><span>03.3 / UNIT ECONOMICS</span><h3>运营能力与单位经济模型</h3></div><p className="section-argument">规模、单价、单位成本、利润和投入必须放在同一条链上观察。</p><div className="research-note-list">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
+        </div>
+        <div className="editorial-subhead"><span>03.4 / TECHNOLOGY</span><h3>技术与供应链能力</h3></div>
+        <div className="inline-notes">{profile.technology.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>{evidence}</small></article>)}</div>
       </section>
 
-      <section className="profile-section profile-network" id="network" aria-labelledby="network-title">
-        <div className="profile-section-title"><span>04 / NETWORK & ASSETS</span><h2 id="network-title">物流网络与核心资产</h2></div>
-        <p className="module-intro">资产多不等于网络强。本模块同时看覆盖、控制边界、利用率和当前无法确认的数据。</p>
-        <div className="evidence-card-grid">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><span>NETWORK</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
-      </section>
-
-      <section className="profile-section profile-operations" id="operations" aria-labelledby="operations-title">
-        <div className="profile-section-title"><span>05 / UNIT ECONOMICS</span><h2 id="operations-title">运营能力与单位经济模型</h2></div>
-        <p className="module-intro">把规模、单票收入、单票成本、利润和投入放在同一条链上，判断优势来自密度、资产、价格还是管理效率。</p>
-        <div className="evidence-card-grid">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><span>OPERATIONS</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
-      </section>
-
-      <section className="profile-section profile-technology" id="technology" aria-labelledby="technology-title">
-        <div className="profile-section-title"><span>06 / TECHNOLOGY</span><h2 id="technology-title">技术与供应链能力</h2></div>
-        <p className="module-intro">不写“重视数字化”，只记录已部署能力、经营信号和仍缺少的量化证据。</p>
-        <div className="evidence-card-grid">{profile.technology.map(([title, detail, evidence]) => <article key={title}><span>MATURITY</span><h3>{title}</h3><p>{detail}</p><small>{evidence}</small></article>)}</div>
-      </section>
-
-      <section className="profile-section profile-financials" id="financials" aria-labelledby="financials-title">
-        <div className="profile-section-title"><span>07 / FINANCIAL QUALITY</span><h2 id="financials-title">财务质量与资本配置</h2></div>
-        <p className="module-intro">至少看五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报。</p>
+      <section className="profile-section reading-section profile-financials" id="returns" aria-labelledby="returns-title">
+        <div className="profile-section-title"><span>04 / RETURNS & POSITION</span><h2 id="returns-title">财务质量、资本配置与竞争位置</h2></div>
+        <div className="chapter-intro"><strong>增长只有转化为现金和资本回报，才构成经营质量。</strong><p>至少观察五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报；同行对照只使用可比口径。</p></div>
         <div className="table-scroll"><table className="five-year-table"><thead><tr><th>指标</th>{["2021", "2022", "2023", "2024", "2025"].map((year) => <th key={year}>{year}</th>)}</tr></thead><tbody>
           {profile.fiveYear.map(([label, ...values]) => <tr key={label}><th>{label}</th>{values.map((value, index) => <td key={`${label}-${index}`}>{value}</td>)}</tr>)}
         </tbody></table></div>
         <p className="table-note">数字按档案统一展示单位整理；研究计算与代理值不等同于公司法定披露指标，具体口径见下方证据边界。</p>
-        <div className="profile-metric-grid module-subsection">{profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
+        <div className="key-figure-strip secondary">{profile.metrics.map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
+        <div className="editorial-subhead"><span>04.2 / COMPETITION</span><h3>竞争格局与行业位置</h3></div>
+        <p className="section-argument wide">这里不是罗列竞争对手，而是说明在哪些口径上可以比较、差异来自哪里，以及什么结论不能推出。</p>
+        <div className="comparison-notes">{profile.competition.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div>
+        <div className="capital-history"><div><h3>关键融资、并购与分拆</h3>{profile.capitalMoves.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div><div><h3>历年战略转型</h3>{profile.strategyStages.map((item) => <article key={item.period}><time>{item.period}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}</div></div>
       </section>
 
-      <section className="profile-section profile-competition" id="competition" aria-labelledby="competition-title">
-        <div className="profile-section-title"><span>08 / COMPETITION</span><h2 id="competition-title">竞争格局与行业位置</h2></div>
-        <p className="module-intro">不是列竞争对手，而是说明在哪些可比口径上更强、差异来自哪里，以及哪里不能比较。</p>
-        <div className="evidence-card-grid">{profile.competition.map(([title, detail, evidence]) => <article key={title}><span>POSITION</span><h3>{title}</h3><p>{detail}</p><small>{evidence}</small></article>)}</div>
-      </section>
-
-      <section className="profile-section profile-management" id="organization" aria-labelledby="organization-title">
-        <div className="profile-section-title"><span>09 / ORGANIZATION</span><h2 id="organization-title">组织、管理层与关键关系</h2></div>
-        <div className="management-grid">{profile.management.map((item) => <article key={item.name}><span>{item.role}</span><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
-        <div className="evidence-card-grid module-subsection">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><span>RELATIONSHIP</span><h3>{title}</h3><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+      <section className="profile-section reading-section profile-watch" id="outlook" aria-labelledby="outlook-title">
+        <div className="profile-section-title"><span>05 / PEOPLE, RISKS & OUTLOOK</span><h2 id="outlook-title">组织、风险与未来验证</h2></div>
+        <div className="chapter-intro"><strong>物流网络最终由组织配置资源，也由组织承担周期和资本风险。</strong><p>这里记录当前管理结构、关键关系、三种未来情景，以及未来 12—36 个月真正需要跟踪的信号。</p></div>
+        <div className="editorial-subhead"><span>05.1 / ORGANIZATION</span><h3>组织、管理层与关键关系</h3></div>
+        <div className="management-list">{profile.management.map((item) => <article key={item.name}><div><span>{item.role}</span><h4>{item.name}</h4></div><p>{item.note}</p></article>)}</div>
+        <div className="inline-notes relationship-notes">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
         <p className="as-of-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
-      </section>
-
-      <section className="profile-section profile-watch" id="risks" aria-labelledby="risks-title">
-        <div className="profile-section-title"><span>10 / RISKS & SCENARIOS</span><h2 id="risks-title">风险、争议与未来情景</h2></div>
+        <div className="editorial-subhead"><span>05.2 / RISKS & SCENARIOS</span><h3>风险、争议与未来情景</h3></div>
         <div className="scenario-grid">{profile.scenarios.map(([title, trigger, result]) => <article key={title}><span>{title}</span><p>{trigger}</p><strong>{result}</strong></article>)}</div>
-        <div className="subsection-heading"><span>未来 12—36 个月</span><h3>最值得跟踪的信号</h3></div>
-        <ol>{profile.watchlist.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</li>)}</ol>
+        <div className="editorial-subhead"><span>未来 12—36 个月</span><h3>最值得跟踪的信号</h3></div>
+        <ol className="watch-list">{profile.watchlist.map((item, index) => <li key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</li>)}</ol>
       </section>
 
       <section className="profile-boundary" id="appendix" aria-labelledby="appendix-title">
@@ -548,7 +531,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
         <footer><i />已核实事实与公司自述分开；没有足够证据的字段明确保留为信息缺口</footer>
       </section>
 
-      <footer className="profile-footer"><a href="/">查看其他公司</a><a href="/#comparison">进入横向比较 →</a></footer>
+      <footer className="profile-footer"><Link href="/">查看其他公司</Link><Link href={`/en/companies/${slug}`}>Read English summary →</Link></footer>
     </main>
   );
 }
