@@ -5,16 +5,16 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="物流档案首页"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>VERIFIED COMPANY RESEARCH</small></span></a>
-        <nav aria-label="主导航"><a href="#archive">公司档案</a><a href="#comparison">横向结论</a><a href="#method">研究方法</a></nav>
+        <a className="brand" href="#top" aria-label="物流档案首页"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>COMPANY PROFILE ARCHIVE</small></span></a>
+        <nav aria-label="主导航"><a href="#archive">公司档案</a><a href="#comparison">阅读说明</a><a href="#method">资料标准</a></nav>
         <span className="release-status"><i /> 持续更新</span>
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-kicker">GLOBAL LOGISTICS COMPANY ARCHIVE · 2025</div>
-        <h1>全球物流公司<br />研究档案</h1>
+        <div className="hero-kicker">GLOBAL LOGISTICS COMPANY ARCHIVE · 2026 EDITION</div>
+        <h1>全球物流公司<br />档案集</h1>
         <div className="hero-bottom">
-          <p>不是公司百科，也不是指标排行榜。这里从控制权、网络模式和单位经济出发，解释一家物流公司<strong>如何运转、靠什么赚钱、哪些判断仍需验证</strong>。</p>
+          <p>用一份可以从头读完的公司档案，解释一家物流公司<strong>是谁、如何运转、服务谁，以及它在行业里的位置</strong>。</p>
           <div className="hero-stats" aria-label="当前档案状态"><span><b>{String(companyCatalog.length).padStart(2, "0")}</b> 家公司</span><span><b>03</b> 种网络模式</span><span><b>中 / EN</b> 双语架构</span></div>
         </div>
       </section>
@@ -22,22 +22,22 @@ export default function Home() {
       <section className="archive archive-directory" id="archive" aria-labelledby="archive-title">
         <div className="section-heading">
           <div><span className="eyebrow">ARCHIVE / 01</span><h2 id="archive-title">公司档案目录</h2></div>
-          <p>目录会随公司数量增长；按地区、网络模式或名称快速定位。中文版为完整研究，英文版先提供核心摘要。</p>
+          <p>18 家公司覆盖快递、货代、海运、港口、合同物流、冷链与数字货运；每份档案都包含公司沿革、业务网络、核心流程、经营表现和原始来源。</p>
         </div>
         <CompanyDirectory />
       </section>
 
       <section className="comparison" id="comparison" aria-labelledby="comparison-title">
-        <div className="comparison-intro"><span className="eyebrow light">COMPARISON / 02</span><h2 id="comparison-title">先判断能不能比，<br />再讨论谁更好。</h2></div>
-        <div className="comparison-answer"><p>三家公司不存在一个有意义的“总排名”。组织和会计边界不同，公司利润率、资本开支与 ROIC 只呈现各自边界内的经济结果。</p><div className="comparison-grid"><div><span>上市公司利润率</span><strong>中通最高</strong><small>不能代表伙伴端回报</small></div><div><span>端到端直营披露</span><strong>顺丰</strong><small>不作控制强弱排名</small></div><div><span>业务组合覆盖</span><strong>DHL 最广</strong><small>单年对冲不外推周期</small></div></div></div>
+        <div className="comparison-intro"><span className="eyebrow light">READING GUIDE / 02</span><h2 id="comparison-title">先看它怎样运转，<br />再理解规模与数字。</h2></div>
+        <div className="comparison-answer"><p>承运人、货代、平台、港口与冷链仓储商做的是不同生意。每份档案先用核心业务流程图解释货物、信息和参与者如何连接，再展示与该模式真正相关的经营数字。</p><div className="comparison-grid"><div><span>组织方式</span><strong>直营 / 伙伴 / 平台</strong><small>决定谁控制服务</small></div><div><span>核心流程</span><strong>货物 / 信息 / 节点</strong><small>先看公司如何工作</small></div><div><span>经营数字</span><strong>只在同一边界理解</strong><small>避免把不同模式硬比</small></div></div></div>
       </section>
 
       <section className="method" id="method" aria-labelledby="method-title">
-        <div className="section-heading"><div><span className="eyebrow">METHOD / 03</span><h2 id="method-title">每个判断，都能回到证据。</h2></div><p>网站是阅读层，已复核台账仍是唯一事实源。</p></div>
-        <ol className="method-steps"><li><b>01</b><span>原始来源</span><p>法定披露、监管资料与保存快照</p></li><li><b>02</b><span>事实与计算</span><p>年份、口径、公式和定位逐项登记</p></li><li><b>03</b><span>独立复核</span><p>编制与签署角色分离，拒绝静默改数</p></li><li><b>04</b><span>发布闭包</span><p>只发布递归依赖全部通过的结论</p></li></ol>
+        <div className="section-heading"><div><span className="eyebrow">EDITORIAL STANDARD / 03</span><h2 id="method-title">好读，也能回到原始资料。</h2></div><p>先把公司讲清楚，再把事实来源和信息边界留给愿意深入的读者。</p></div>
+        <ol className="method-steps"><li><b>01</b><span>公司身份</span><p>分清品牌、法律主体、控制权与上市地点</p></li><li><b>02</b><span>业务流程</span><p>用货物与信息流解释公司如何完成服务</p></li><li><b>03</b><span>经营表现</span><p>保留年份、单位和统计边界，不混用口径</p></li><li><b>04</b><span>原始来源</span><p>优先公司年报、监管文件与官方网站</p></li></ol>
       </section>
 
-      <footer className="site-footer"><div><span className="brand-mark inverse">LD</span><p>物流档案 / LOGISTICS DOSSIER</p></div><p>身份履历更新至 2026.08.21<br />经营研究 · 独立复核通过</p></footer>
+      <footer className="site-footer"><div><span className="brand-mark inverse">LD</span><p>物流档案 / LOGISTICS DOSSIER</p></div><p>档案目录更新至 2026.08.24<br />18 家完整档案 · 18 张核心业务流程图</p></footer>
     </main>
   );
 }

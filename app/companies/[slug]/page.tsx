@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { QuickCompanyProfile } from "../../components/QuickCompanyProfile";
+import { quickProfiles } from "../../../data/quick-profiles";
+import { CoreBusinessFlow } from "../../components/CoreBusinessFlow";
+import { CompanyEventTimeline } from "../../components/CompanyEventTimeline";
 
 export type Profile = {
   name: string;
@@ -420,7 +424,13 @@ export function generateStaticParams() {
 
 export function getCompanyMetadata(slug: string): Metadata {
   const profile = profiles[slug];
-  if (!profile) return {};
+  const quickProfile = quickProfiles[slug];
+  if (!profile && !quickProfile) return {};
+  if (quickProfile) {
+    const title = `${quickProfile.name}商业档案｜Logistics Dossier`;
+    const description = quickProfile.thesis;
+    return { title, description, openGraph: { title, description, type: "article", images: [] }, twitter: { card: "summary", title, description, images: [] } };
+  }
   const title = `${profile.name}商业档案｜Logistics Dossier`;
   const description = profile.thesis;
   return {
@@ -442,7 +452,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
   return (
     <main className={`profile-page ${profile.accent}`}>
       <header className="profile-nav">
-        <Link className="brand" href="/" aria-label="返回全球物流公司档案索引"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>VERIFIED COMPANY RESEARCH</small></span></Link>
+        <Link className="brand" href="/" aria-label="返回全球物流公司档案索引"><span className="brand-mark">LD</span><span><strong>LOGISTICS DOSSIER</strong><small>COMPANY PROFILE ARCHIVE</small></span></Link>
         <div className="profile-nav-actions"><Link href={`/en/companies/${slug}`}>EN · Summary</Link><Link className="back-link" href="/">← 返回公司索引</Link></div>
       </header>
 
@@ -450,23 +460,23 @@ export function CompanyProfile({ slug }: { slug: string }) {
         <div className="profile-breadcrumb">档案索引 / {profile.code} / 中文完整档案</div>
         <div className="profile-title-row">
           <div><p>{profile.market}</p><h1>{profile.name}</h1><span>{profile.englishName} · {profile.model}</span></div>
-          <div className="profile-seal">经营研究<br /><b>已复核</b></div>
+          <div className="profile-seal">公司档案<br /><b>已复核</b></div>
         </div>
         <p className="profile-thesis">{profile.thesis}</p>
         <nav className="profile-jumps" aria-label="档案章节导航">
-          <a href="#brief">核心判断</a><a href="#identity">公司与控制</a><a href="#business">业务与网络</a><a href="#operations">运营效率</a><a href="#finance">财务与资本</a><a href="#competition">竞争壁垒</a><a href="#risks">风险与未来</a>
+          <a href="#brief">公司速览</a><a href="#identity">公司与控制</a><a href="#business">业务与网络</a><a href="#operations">运营表现</a><a href="#finance">财务概览</a><a href="#competition">行业位置</a><a href="#risks">后续观察</a>
         </nav>
       </section>
 
       <section className="profile-section reading-section profile-brief" id="brief" aria-labelledby="brief-title">
-        <div className="profile-section-title"><span>01 / INVESTMENT VIEW</span><h2 id="brief-title">执行摘要与核心判断</h2></div>
-        <div className="reading-lede"><p><b>当前阶段</b>{profile.stage}。</p><p><b>为什么值得研究</b>{profile.whyResearch}</p></div>
+        <div className="profile-section-title"><span>01 / COMPANY AT A GLANCE</span><h2 id="brief-title">公司速览与理解要点</h2></div>
+        <div className="reading-lede"><p><b>当前阶段</b>{profile.stage}。</p><p><b>理解这家公司的关键</b>{profile.whyResearch}</p></div>
         <div className="key-figure-strip">{profile.metrics.slice(0, 5).map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></div>)}</div>
         <div className="verdict-grid">
           <div><h3>三项核心优势</h3>{profile.strengths.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
           <div><h3>三项主要风险</h3>{profile.risks.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
         </div>
-        <div className="research-questions"><h3>四个问题，构成这份档案的主线</h3>{profile.questions.map((item, index) => <article key={item.question}><span>Q{String(index + 1).padStart(2, "0")}</span><div><h4>{item.question}</h4><p>{item.answer}</p><small>证据：{item.evidence}</small></div></article>)}</div>
+        <div className="research-questions"><h3>四个问题，帮助读懂这家公司</h3>{profile.questions.map((item, index) => <article key={item.question}><span>Q{String(index + 1).padStart(2, "0")}</span><div><h4>{item.question}</h4><p>{item.answer}</p><small>依据：{item.evidence}</small></div></article>)}</div>
       </section>
 
       <section className="profile-section reading-section profile-identity" id="identity" aria-labelledby="identity-title">
@@ -481,8 +491,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
         <div className="management-list">{profile.management.map((item) => <article key={item.name}><div><span>{item.role}</span><h4>{item.name}</h4></div><p>{item.note}</p></article>)}</div>
         <div className="inline-notes relationship-notes">{profile.relationships.map(([title, detail, evidence]) => <article key={title}><strong>{title}</strong><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
         <p className="as-of-note governance-note">管理层与股权结构属于时点信息，更新至 2026-08-21；任职口径以公司最新年报或官网为准。</p>
-        <div className="editorial-subhead"><span>重要里程碑时间线</span><h3>不是年表，是转折点</h3></div>
-        <div className="editorial-timeline">{profile.timeline.map((item) => <article key={`${item.year}-${item.title}`}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p><small>证据：{item.evidence}</small></div></article>)}</div>
+        <CompanyEventTimeline slug={slug} companyName={profile.name} />
       </section>
 
       <section className="profile-section reading-section" id="business" aria-labelledby="business-title">
@@ -496,19 +505,20 @@ export function CompanyProfile({ slug }: { slug: string }) {
         <div className="editorial-subhead"><span>03.2 / NETWORK & ASSETS</span><h3>物流网络与核心资产</h3></div>
         <p className="section-argument wide">资产多不等于网络强。这里同时看覆盖、控制边界、利用率以及当前仍无法确认的数据。</p>
         <div className="research-note-list full-width-notes">{profile.networkAssets.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div>
+        <CoreBusinessFlow slug={slug} companyName={profile.name} />
       </section>
 
       <section className="profile-section reading-section profile-operations" id="operations" aria-labelledby="operations-title">
-        <div className="profile-section-title"><span>04 / OPERATING EFFICIENCY</span><h2 id="operations-title">运营效率与单位经济</h2></div>
+        <div className="profile-section-title"><span>04 / OPERATING PERFORMANCE</span><h2 id="operations-title">运营表现与效率来源</h2></div>
         <div className="chapter-intro"><strong>规模必须落到单价、单位成本和网络利用率，才有经营意义。</strong><p>把件量、收入、成本、利润和投入放在同一条链上，并把技术部署转化为可验证的效率信号，而不是泛泛讨论数字化。</p></div>
         <div className="research-columns operations-columns">
-          <div><div className="editorial-subhead compact"><span>04.1 / UNIT ECONOMICS</span><h3>运营能力与单位经济模型</h3></div><div className="research-note-list">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
+          <div><div className="editorial-subhead compact"><span>04.1 / UNIT ECONOMICS</span><h3>关键运营指标</h3></div><div className="research-note-list">{profile.unitEconomics.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>证据：{evidence}</small></article>)}</div></div>
           <div><div className="editorial-subhead compact"><span>04.2 / TECHNOLOGY</span><h3>技术与供应链能力</h3></div><div className="research-note-list">{profile.technology.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div></div>
         </div>
       </section>
 
       <section className="profile-section reading-section profile-financials" id="finance" aria-labelledby="finance-title">
-        <div className="profile-section-title"><span>05 / FINANCE & CAPITAL</span><h2 id="finance-title">财务质量与资本配置</h2></div>
+        <div className="profile-section-title"><span>05 / FINANCIAL OVERVIEW</span><h2 id="finance-title">财务概览与重要资本动作</h2></div>
         <div className="chapter-intro"><strong>增长只有转化为现金和资本回报，才构成经营质量。</strong><p>至少观察五年趋势，并区分公司法定指标、研究代理值和无法拆分的资本回报；并购、融资和分拆则用来解释资本如何改变业务边界。</p></div>
         <div className="table-scroll"><table className="five-year-table"><thead><tr><th>指标</th>{["2021", "2022", "2023", "2024", "2025"].map((year) => <th key={year}>{year}</th>)}</tr></thead><tbody>
           {profile.fiveYear.map(([label, ...values]) => <tr key={label}><th>{label}</th>{values.map((value, index) => <td key={`${label}-${index}`}>{value}</td>)}</tr>)}
@@ -519,13 +529,13 @@ export function CompanyProfile({ slug }: { slug: string }) {
       </section>
 
       <section className="profile-section reading-section profile-competition" id="competition" aria-labelledby="competition-title">
-        <div className="profile-section-title"><span>06 / COMPETITION & MOAT</span><h2 id="competition-title">竞争位置与核心壁垒</h2></div>
+        <div className="profile-section-title"><span>06 / INDUSTRY POSITION</span><h2 id="competition-title">行业位置与差异化能力</h2></div>
         <div className="chapter-intro"><strong>竞争分析不是列同行，而是寻找差异能够持续的原因。</strong><p>只在可比口径上讨论规模、服务、效率和资本差异，并明确哪些指标不能跨越公司、伙伴或分部边界直接排名。</p></div>
         <div className="comparison-notes">{profile.competition.map(([title, detail, evidence]) => <article key={title}><h4>{title}</h4><p>{detail}</p><small>{evidence}</small></article>)}</div>
       </section>
 
       <section className="profile-section reading-section profile-watch" id="risks" aria-labelledby="risks-title">
-        <div className="profile-section-title"><span>07 / RISKS & OUTLOOK</span><h2 id="risks-title">风险、争议与未来验证</h2></div>
+        <div className="profile-section-title"><span>07 / RISKS & WHAT TO WATCH</span><h2 id="risks-title">风险与后续观察</h2></div>
         <div className="chapter-intro"><strong>真正有用的风险不是免责声明，而是可以持续验证的触发条件。</strong><p>本章把监管、经营和资本风险压缩成三种情景，并列出未来 12—36 个月最值得跟踪的信号。</p></div>
         <div className="scenario-grid">{profile.scenarios.map(([title, trigger, result]) => <article key={title}><span>{title}</span><p>{trigger}</p><strong>{result}</strong></article>)}</div>
         <div className="editorial-subhead"><span>未来 12—36 个月</span><h3>最值得跟踪的信号</h3></div>
@@ -534,7 +544,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
 
       <section className="profile-boundary" id="appendix" aria-labelledby="appendix-title">
         <span>APPENDIX / 数据、来源与更新记录</span><h2 id="appendix-title">数据附录与证据边界</h2><p>{profile.boundary}</p>
-        <div className="appendix-facts"><div><span>档案编号</span><strong>{profile.code}</strong></div><div><span>版本日期</span><strong>2026-08-21</strong></div><div><span>发布状态</span><strong>独立复核通过</strong></div><div><span>发布闭包</span><strong>{profile.closure}</strong></div></div>
+        <div className="appendix-facts"><div><span>档案编号</span><strong>{profile.code}</strong></div><div><span>版本日期</span><strong>2026-08-24</strong></div><div><span>发布状态</span><strong>完整公司档案</strong></div><div><span>资料范围</span><strong>{profile.closure}</strong></div></div>
         <div className="source-links"><strong>原始来源入口</strong>{profile.sources.map((source) => <a href={source.href} target="_blank" rel="noreferrer" key={source.href}>{source.label} ↗</a>)}</div>
         <footer><i />已核实事实与公司自述分开；没有足够证据的字段明确保留为信息缺口</footer>
       </section>
@@ -546,5 +556,7 @@ export function CompanyProfile({ slug }: { slug: string }) {
 
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const quickProfile = quickProfiles[slug];
+  if (quickProfile) return <QuickCompanyProfile profile={quickProfile} slug={slug} />;
   return <CompanyProfile slug={slug} />;
 }

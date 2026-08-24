@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const imageUrl = `${protocol}://${host}/og.png`;
   const title = "全球物流公司档案索引｜Logistics Dossier";
-  const description = "顺丰、中通与DHL的可读、可比、可回查物流公司研究档案。";
+  const description = "18 家中国与全球物流公司的完整档案：公司沿革、业务网络、核心流程、经营表现与原始来源。";
 
   return {
     title,

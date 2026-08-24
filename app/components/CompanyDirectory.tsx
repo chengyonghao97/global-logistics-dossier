@@ -28,7 +28,7 @@ export function CompanyDirectory() {
         <p><strong>{String(companies.length).padStart(2, "0")}</strong> / {String(companyCatalog.length).padStart(2, "0")} 家档案</p>
       </div>
 
-      <div className="directory-head" aria-hidden="true"><span>公司 / 模式</span><span>研究判断</span><span>关键指标</span><span>档案语言</span></div>
+      <div className="directory-head" aria-hidden="true"><span>公司 / 模式</span><span>理解要点</span><span>关键指标</span><span>档案语言</span></div>
       <div className="directory-list" aria-live="polite">
         {companies.map((company) => (
           <article className={`directory-row ${company.accent}`} key={company.id}>
